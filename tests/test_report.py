@@ -68,7 +68,7 @@ def test_clean_run_says_nothing_was_rejected() -> None:
 
 def test_values_cannot_break_out_of_code_spans() -> None:
     uri = "http://www.wikidata.org/entity/P1"
-    rows = [row("Q1", "x`y\n|z"), Row(uri, "1", "", "", "")]
+    rows = [row("Q1", "x`y\n|z"), Row(uri, "1", "", "", "", "")]
 
     text = report.render(build(rows), "", None)
 
@@ -102,3 +102,23 @@ def test_fixes_list_without_problems() -> None:
     text = report.render_fixes(build([row("Q1", "1", movie="2")]))
 
     assert "Nothing was rejected." in text
+
+
+def test_films_in_parts_are_listed_apart_from_the_fixes() -> None:
+    result = build(
+        [
+            row("Q1100", "11001", movie="551", parts="true"),
+            row("Q1100", "11002", movie="552", parts="true"),
+        ]
+    )
+
+    text = report.render_fixes(result)
+
+    assert "Nothing was rejected." in text
+    assert "Several Filmweb IDs" not in text
+    assert "<summary>Films in two parts, not mapped (1)</summary>" in text
+    assert (
+        "- [Q1100](https://www.wikidata.org/wiki/Q1100): Filmweb `11001`, `11002`; "
+        "TMDB [movie/551](https://www.themoviedb.org/movie/551), "
+        "[movie/552](https://www.themoviedb.org/movie/552)"
+    ) in text

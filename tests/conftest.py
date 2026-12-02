@@ -10,9 +10,11 @@ FIXTURES = Path(__file__).parent / "fixtures"
 ENTITY = "http://www.wikidata.org/entity/"
 
 
-def row(qid: str, filmweb: str, movie: str = "", tv: str = "", imdb: str = "") -> Row:
+def row(
+    qid: str, filmweb: str, movie: str = "", tv: str = "", imdb: str = "", parts: str = ""
+) -> Row:
     """A WDQS row for item ``qid``; empty strings stand for unbound values."""
-    return Row(ENTITY + qid, filmweb, movie, tv, imdb)
+    return Row(ENTITY + qid, filmweb, movie, tv, imdb, parts)
 
 
 @pytest.fixture

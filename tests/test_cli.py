@@ -55,7 +55,7 @@ def test_summary_goes_to_github_step_summary(
 
 def test_rejected_map_exits_with_an_error(tmp_path: Path) -> None:
     empty = tmp_path / "empty.csv"
-    empty.write_text("item,fw,tm,tv,imdb\r\n")
+    empty.write_text("item,fw,tm,tv,imdb,parts\r\n")
 
     code = cli.main(["build", "--out", str(tmp_path / "v1"), "--input", str(empty)])
 

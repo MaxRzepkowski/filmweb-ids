@@ -30,16 +30,19 @@ USER_AGENT = f"filmweb-ids/{__version__} (+{REPO_URL})"
 
 # Truthy statements only (wdt:), so deprecated values never reach the map. Everything else
 # (grouping, counting, sorting) happens in code: aggregation on the server risks the 60 s limit.
+# ?parts marks a film in two parts (Q127402430): Wikidata keeps such a film as one item holding
+# the IDs of each part, so several IDs there are intended, not an error.
 QUERY = """\
-SELECT ?item ?fw ?tm ?tv ?imdb WHERE {
+SELECT ?item ?fw ?tm ?tv ?imdb ?parts WHERE {
   ?item wdt:P5032 ?fw .
   OPTIONAL { ?item wdt:P4947 ?tm }
   OPTIONAL { ?item wdt:P4983 ?tv }
   OPTIONAL { ?item wdt:P345 ?imdb }
+  OPTIONAL { ?item wdt:P31 wd:Q127402430 . BIND(true AS ?parts) }
 }
 """
 
-COLUMNS = ("item", "fw", "tm", "tv", "imdb")
+COLUMNS = ("item", "fw", "tm", "tv", "imdb", "parts")
 
 # Longer than the server-side limit, so a slow but successful query is not cut short by us.
 TIMEOUT_SECONDS = 90.0
@@ -107,6 +110,8 @@ class Row:
     tmdb_movie: str
     tmdb_tv: str
     imdb: str
+    parts: str
+    """Non-empty when the item is a film in parts."""
 
 
 def fetch(
@@ -192,6 +197,8 @@ def parse_csv(text: str) -> list[Row]:
     rows = []
     for line_number, fields in enumerate(reader, start=2):
         if len(fields) != len(COLUMNS):
-            raise MalformedResponseError(f"line {line_number}: expected 5 fields, got {fields!r}")
+            raise MalformedResponseError(
+                f"line {line_number}: expected {len(COLUMNS)} fields, got {fields!r}"
+            )
         rows.append(Row(*fields))
     return rows

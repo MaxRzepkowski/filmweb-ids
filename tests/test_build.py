@@ -14,6 +14,8 @@ from filmweb_ids.build import (
 from filmweb_ids.wdqs import Row
 
 TITANIC = Title("Q44578", 187, "tt0120338", TmdbRef("movie", 597))
+FILM_IN_TWO_PARTS = "http://www.wikidata.org/entity/Q127402430"
+CONFLATION = "http://www.wikidata.org/entity/Q14946528"
 
 
 def test_item_with_one_id_of_each_kind() -> None:
@@ -220,44 +222,86 @@ def test_duplicate_rows_change_nothing() -> None:
     assert build(rows * 3) == build(rows)
 
 
-def test_film_in_parts_keeps_its_several_ids_out_of_the_fixes() -> None:
+def test_film_in_two_parts_keeps_its_several_ids_out_of_the_fixes() -> None:
     result = build(
         [
-            row("Q1100", "11001", movie="551", imdb="tt0001100", parts="true"),
-            row("Q1100", "11002", movie="552", imdb="tt0001100", parts="true"),
+            row("Q1100", "11001", movie="551", imdb="tt0001100", several=FILM_IN_TWO_PARTS),
+            row("Q1100", "11002", movie="552", imdb="tt0001100", several=FILM_IN_TWO_PARTS),
         ]
     )
 
     assert result.titles == ()
     assert result.issues.multiple_values == ()
-    assert result.issues.film_in_parts == (
+    assert result.issues.several_works == (
         MultipleValues("Q1100", "filmweb", ("11001", "11002")),
         MultipleValues("Q1100", "tmdb", ("movie/551", "movie/552")),
     )
 
 
-def test_film_in_parts_with_one_filmweb_id_is_mapped_without_the_parts_tmdb() -> None:
+def test_film_in_two_parts_with_one_filmweb_id_is_mapped_without_the_parts_tmdb() -> None:
     result = build(
         [
-            row("Q1200", "12000", movie="561", parts="true"),
-            row("Q1200", "12000", movie="562", parts="true"),
+            row("Q1200", "12000", movie="561", several=FILM_IN_TWO_PARTS),
+            row("Q1200", "12000", movie="562", several=FILM_IN_TWO_PARTS),
         ]
     )
 
     assert result.titles == (Title("Q1200", 12000, None, None),)
-    assert result.issues.film_in_parts == (
+    assert result.issues.several_works == (
         MultipleValues("Q1200", "tmdb", ("movie/561", "movie/562")),
     )
     assert result.issues.multiple_values == ()
 
 
-def test_film_in_parts_still_reports_ids_shared_with_other_items() -> None:
+def test_several_works_still_report_ids_shared_with_other_items() -> None:
     result = build(
         [
-            row("Q1300", "13000", imdb="tt0001300", parts="true"),
+            row("Q1300", "13000", imdb="tt0001300", several=FILM_IN_TWO_PARTS),
             row("Q1301", "13001", imdb="tt0001300"),
         ]
     )
 
     assert result.issues.shared_values == (SharedValue("imdb", "tt0001300", ("Q1300", "Q1301")),)
-    assert result.issues.film_in_parts == ()
+    assert result.issues.several_works == ()
+
+
+def test_conflation_of_language_versions_is_listed_apart() -> None:
+    result = build(
+        [
+            row("Q1400", "14000", movie="571", imdb="tt0001401", several=CONFLATION),
+            row("Q1400", "14000", movie="571", imdb="tt0001402", several=CONFLATION),
+        ]
+    )
+
+    assert result.titles == (Title("Q1400", 14000, None, TmdbRef("movie", 571)),)
+    assert result.issues.multiple_values == ()
+    assert result.issues.several_works == (
+        MultipleValues("Q1400", "imdb", ("tt0001401", "tt0001402")),
+    )
+
+
+def test_item_in_two_such_classes_gives_repeated_rows_that_count_once() -> None:
+    result = build(
+        [
+            row("Q1500", "15000", imdb="tt0001500", several=CONFLATION),
+            row("Q1500", "15000", imdb="tt0001500", several=FILM_IN_TWO_PARTS),
+        ]
+    )
+
+    assert result.titles == (Title("Q1500", 15000, "tt0001500", None),)
+    assert result.issues == Issues()
+
+
+def test_same_tmdb_number_as_movie_and_tv_is_a_fix_even_on_several_works() -> None:
+    result = build(
+        [
+            row("Q1600", "16000", movie="29266", several=CONFLATION),
+            row("Q1600", "16000", tv="29266", several=CONFLATION),
+        ]
+    )
+
+    assert result.titles == (Title("Q1600", 16000, None, None),)
+    assert result.issues.multiple_values == (
+        MultipleValues("Q1600", "tmdb", ("movie/29266", "tv/29266")),
+    )
+    assert result.issues.several_works == ()

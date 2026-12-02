@@ -107,19 +107,22 @@ def _fixes(result: BuildResult, *, heading: str, limit: int | None) -> list[str]
         ],
     )
 
-    parts: dict[str, list[str]] = {}
-    for issue in issues.film_in_parts:
+    several: dict[str, list[str]] = {}
+    for issue in issues.several_works:
         values = ", ".join(_value(issue.field, value) for value in issue.values)
-        parts.setdefault(issue.item, []).append(f"{LABELS[issue.field]} {values}")
-    if parts:
+        several.setdefault(issue.item, []).append(f"{LABELS[issue.field]} {values}")
+    if several:
         lines += [
             "<details>",
-            f"<summary>Films in two parts, not mapped ({len(parts)})</summary>",
+            f"<summary>Items covering several works, not mapped ({len(several)})</summary>",
             "",
-            "Wikidata keeps each of these as one item (instance of Q127402430) holding the IDs of",
-            "both parts, so there is nothing to fix; the parts have no items of their own.",
+            "Wikidata keeps each of these as one item holding an ID for each work: a film in",
+            "two parts (Q127402430), a conflation (Q14946528) such as language versions shot",
+            "separately, or a film series (Q24856). They are intended, so there is nothing to fix.",
             "",
-            *_bullets([f"{_link(item)}: {'; '.join(text)}" for item, text in parts.items()], limit),
+            *_bullets(
+                [f"{_link(item)}: {'; '.join(text)}" for item, text in several.items()], limit
+            ),
             "",
             "</details>",
             "",

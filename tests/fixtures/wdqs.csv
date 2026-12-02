@@ -1,4 +1,4 @@
-item,fw,tm,tv,imdb,parts
+item,fw,tm,tv,imdb,several
 http://www.wikidata.org/entity/Q44578,187,597,,tt0120338,
 http://www.wikidata.org/entity/Q100,1000,11,22,tt0000100,
 http://www.wikidata.org/entity/Q200,2001,33,,tt0000200,
@@ -13,5 +13,5 @@ http://www.wikidata.org/entity/Q600,6000,,,,
 http://www.wikidata.org/entity/Q700,7000,,,tt0000700,
 http://www.wikidata.org/entity/Q800,8000,abc,,nm0000001,
 http://www.wikidata.org/entity/Q900,"film/Some, Title-900",,,,
-http://www.wikidata.org/entity/Q1100,11001,551,,tt0001100,true
-http://www.wikidata.org/entity/Q1100,11002,552,,tt0001100,true
+http://www.wikidata.org/entity/Q1100,11001,551,,tt0001100,http://www.wikidata.org/entity/Q127402430
+http://www.wikidata.org/entity/Q1100,11002,552,,tt0001100,http://www.wikidata.org/entity/Q127402430

@@ -141,9 +141,9 @@ def _issues(issues: Issues) -> dict[str, list[dict[str, Any]]]:
             {"wikidata": issue.item, "property": issue.property, "value": issue.value}
             for issue in issues.invalid_values
         ],
-        "filmInParts": [
+        "severalWorks": [
             {"wikidata": issue.item, "field": issue.field, "values": list(issue.values)}
-            for issue in issues.film_in_parts
+            for issue in issues.several_works
         ],
     }
 

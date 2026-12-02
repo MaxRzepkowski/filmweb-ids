@@ -12,7 +12,7 @@ from filmweb_ids import wdqs
 from filmweb_ids.wdqs import HttpResponse, MalformedResponseError, Row, WdqsError
 
 NOW = datetime(2026, 12, 7, 3, 17, tzinfo=UTC)
-CSV_BODY = "item,fw,tm,tv,imdb,parts\r\nhttp://www.wikidata.org/entity/Q1,1,2,,tt0000001,\r\n"
+CSV_BODY = "item,fw,tm,tv,imdb,several\r\nhttp://www.wikidata.org/entity/Q1,1,2,,tt0000001,\r\n"
 
 
 @dataclass
@@ -75,10 +75,11 @@ def test_query_is_flat_and_uses_truthy_statements() -> None:
         assert f"WDT:{prop} " in query
 
 
-def test_query_marks_films_in_two_parts_without_multiplying_rows() -> None:
-    # A constant object in its own OPTIONAL binds at most once per item.
-    assert "OPTIONAL { ?item wdt:P31 wd:Q127402430 . BIND(true AS ?parts) }" in wdqs.QUERY
-    assert wdqs.COLUMNS[-1] == "parts"
+def test_query_marks_items_kept_as_several_works() -> None:
+    for kind in ("Q127402430", "Q14946528", "Q24856"):
+        assert f"wd:{kind}" in wdqs.QUERY
+    assert "OPTIONAL { ?item wdt:P31 ?several . VALUES ?several {" in wdqs.QUERY
+    assert wdqs.COLUMNS[-1] == "several"
 
 
 def test_decompresses_gzip() -> None:
@@ -182,12 +183,12 @@ def test_parse_csv(wdqs_csv: str) -> None:
     assert rows[0] == Row(
         "http://www.wikidata.org/entity/Q44578", "187", "597", "", "tt0120338", ""
     )
-    assert rows[-1].parts == "true"
+    assert rows[-1].several == "http://www.wikidata.org/entity/Q127402430"
     assert len(rows) == 16
 
 
 def test_parse_csv_without_rows() -> None:
-    assert wdqs.parse_csv("item,fw,tm,tv,imdb,parts\r\n") == []
+    assert wdqs.parse_csv("item,fw,tm,tv,imdb,several\r\n") == []
 
 
 @pytest.mark.parametrize("text", ["", "item,fw\r\n", "fw,item,tm,tv,imdb\r\n"])

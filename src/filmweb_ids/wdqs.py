@@ -30,19 +30,20 @@ USER_AGENT = f"filmweb-ids/{__version__} (+{REPO_URL})"
 
 # Truthy statements only (wdt:), so deprecated values never reach the map. Everything else
 # (grouping, counting, sorting) happens in code: aggregation on the server risks the 60 s limit.
-# ?parts marks a film in two parts (Q127402430): Wikidata keeps such a film as one item holding
-# the IDs of each part, so several IDs there are intended, not an error.
+# ?several marks an item Wikidata keeps as several works on purpose, holding the IDs of each: a film
+# in two parts (Q127402430), a conflation (Q14946528) such as language versions shot separately,
+# or a film series (Q24856). Several IDs there are intended, not an error.
 QUERY = """\
-SELECT ?item ?fw ?tm ?tv ?imdb ?parts WHERE {
+SELECT ?item ?fw ?tm ?tv ?imdb ?several WHERE {
   ?item wdt:P5032 ?fw .
   OPTIONAL { ?item wdt:P4947 ?tm }
   OPTIONAL { ?item wdt:P4983 ?tv }
   OPTIONAL { ?item wdt:P345 ?imdb }
-  OPTIONAL { ?item wdt:P31 wd:Q127402430 . BIND(true AS ?parts) }
+  OPTIONAL { ?item wdt:P31 ?several . VALUES ?several { wd:Q127402430 wd:Q14946528 wd:Q24856 } }
 }
 """
 
-COLUMNS = ("item", "fw", "tm", "tv", "imdb", "parts")
+COLUMNS = ("item", "fw", "tm", "tv", "imdb", "several")
 
 # Longer than the server-side limit, so a slow but successful query is not cut short by us.
 TIMEOUT_SECONDS = 90.0
@@ -110,8 +111,8 @@ class Row:
     tmdb_movie: str
     tmdb_tv: str
     imdb: str
-    parts: str
-    """Non-empty when the item is a film in parts."""
+    several: str
+    """Non-empty when the item is kept as several works on purpose."""
 
 
 def fetch(

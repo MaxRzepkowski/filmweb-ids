@@ -11,10 +11,10 @@ ENTITY = "http://www.wikidata.org/entity/"
 
 
 def row(
-    qid: str, filmweb: str, movie: str = "", tv: str = "", imdb: str = "", parts: str = ""
+    qid: str, filmweb: str, movie: str = "", tv: str = "", imdb: str = "", several: str = ""
 ) -> Row:
     """A WDQS row for item ``qid``; empty strings stand for unbound values."""
-    return Row(ENTITY + qid, filmweb, movie, tv, imdb, parts)
+    return Row(ENTITY + qid, filmweb, movie, tv, imdb, several)
 
 
 @pytest.fixture

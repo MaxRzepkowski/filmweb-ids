@@ -104,11 +104,11 @@ def test_fixes_list_without_problems() -> None:
     assert "Nothing was rejected." in text
 
 
-def test_films_in_parts_are_listed_apart_from_the_fixes() -> None:
+def test_items_covering_several_works_are_listed_apart_from_the_fixes() -> None:
     result = build(
         [
-            row("Q1100", "11001", movie="551", parts="true"),
-            row("Q1100", "11002", movie="552", parts="true"),
+            row("Q1100", "11001", movie="551", several="http://www.wikidata.org/entity/Q127402430"),
+            row("Q1100", "11002", movie="552", several="http://www.wikidata.org/entity/Q127402430"),
         ]
     )
 
@@ -116,7 +116,7 @@ def test_films_in_parts_are_listed_apart_from_the_fixes() -> None:
 
     assert "Nothing was rejected." in text
     assert "Several Filmweb IDs" not in text
-    assert "<summary>Films in two parts, not mapped (1)</summary>" in text
+    assert "<summary>Items covering several works, not mapped (1)</summary>" in text
     assert (
         "- [Q1100](https://www.wikidata.org/wiki/Q1100): Filmweb `11001`, `11002`; "
         "TMDB [movie/551](https://www.themoviedb.org/movie/551), "

@@ -122,3 +122,60 @@ def test_items_covering_several_works_are_listed_apart_from_the_fixes() -> None:
         "TMDB [movie/551](https://www.themoviedb.org/movie/551), "
         "[movie/552](https://www.themoviedb.org/movie/552)"
     ) in text
+
+
+def test_movie_and_tv_series_get_their_own_open_section() -> None:
+    result = build([row("Q100", "1000", movie="11", tv="22", imdb="tt0000100")])
+
+    text = report.render_fixes(result)
+
+    assert "Nothing was rejected." in text
+    assert "## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (1)" in text
+    assert "<details>" not in text
+    assert (
+        "- [Q100](https://www.wikidata.org/wiki/Q100): "
+        "[movie/11](https://www.themoviedb.org/movie/11), [tv/22](https://www.themoviedb.org/tv/22)"
+    ) in text
+
+
+def test_new_issues_lists_what_the_previous_run_did_not_have() -> None:
+    previous = {
+        "issues": {
+            "multipleValues": [],
+            "movieAndTv": [{"wikidata": "Q100", "field": "tmdb", "values": ["movie/11", "tv/22"]}],
+        }
+    }
+    current = {
+        "issues": {
+            "multipleValues": [
+                {"wikidata": "Q200", "field": "filmweb", "values": ["2001", "2002"]}
+            ],
+            "sharedValues": [{"field": "imdb", "value": "tt0000009", "wikidata": ["Q1", "Q2"]}],
+            "invalidValues": [{"wikidata": "Q800", "property": "P4947", "value": "abc"}],
+            "movieAndTv": [
+                {"wikidata": "Q100", "field": "tmdb", "values": ["movie/11", "tv/22"]},
+                {"wikidata": "Q101", "field": "tmdb", "values": ["movie/12", "tv/23"]},
+            ],
+            "severalWorks": [],
+        }
+    }
+
+    assert report.new_issues(previous, current) == [
+        "to fix: [Q200](https://www.wikidata.org/wiki/Q200): Filmweb `2001`, `2002`",
+        "to fix: IMDb [tt0000009](https://www.imdb.com/title/tt0000009/): "
+        "[Q1](https://www.wikidata.org/wiki/Q1), [Q2](https://www.wikidata.org/wiki/Q2)",
+        "to fix: [Q800](https://www.wikidata.org/wiki/Q800) P4947: `abc`",
+        "movie and TV series: [Q101](https://www.wikidata.org/wiki/Q101): TMDB "
+        "[movie/12](https://www.themoviedb.org/movie/12), [tv/23](https://www.themoviedb.org/tv/23)",
+    ]
+    assert report.new_issues(None, current) is None
+
+
+def test_summary_shows_new_issues_or_says_there_are_none() -> None:
+    result = build([row("Q1", "1")])
+
+    assert "### New since the last run (1)\n\n- to fix: x" in report.render(
+        result, "", None, ["to fix: x"]
+    )
+    assert "### New since the last run (0)\n\nNothing new." in report.render(result, "", None, [])
+    assert "New since the last run" not in report.render(result, "", None, None)

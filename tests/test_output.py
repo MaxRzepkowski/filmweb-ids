@@ -88,7 +88,7 @@ def test_meta_puts_the_date_second_and_round_trips_without_it() -> None:
     result = BuildResult(
         titles=(TITANIC,),
         issues=Issues(
-            multiple_values=(MultipleValues("Q100", "tmdb", ("movie/11", "tv/22")),),
+            multiple_values=(MultipleValues("Q100", "tmdb", ("movie/11", "movie/12")),),
             shared_values=(SharedValue("imdb", "tt0000001", ("Q1", "Q2")),),
             invalid_values=(InvalidValue("Q800", "P4947", "abc"),),
         ),
@@ -101,10 +101,13 @@ def test_meta_puts_the_date_second_and_round_trips_without_it() -> None:
     assert list(document)[:2] == ["schemaVersion", "generatedAt"]
     assert document["counts"]["titles"] == 1
     assert document["issues"] == {
-        "multipleValues": [{"wikidata": "Q100", "field": "tmdb", "values": ["movie/11", "tv/22"]}],
+        "multipleValues": [
+            {"wikidata": "Q100", "field": "tmdb", "values": ["movie/11", "movie/12"]}
+        ],
         "sharedValues": [{"field": "imdb", "value": "tt0000001", "wikidata": ["Q1", "Q2"]}],
         "invalidValues": [{"wikidata": "Q800", "property": "P4947", "value": "abc"}],
         "severalWorks": [],
+        "movieAndTv": [],
     }
     assert meta_without_date(text) == content
 

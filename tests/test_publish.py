@@ -171,3 +171,20 @@ def test_rejected_map_leaves_the_readme_alone(tmp_path: Path) -> None:
     publish([], tmp_path / "v1", now=FIRST_RUN, readme_path=readme)
 
     assert readme.read_text() == "<!-- last-update:start -->\n<!-- last-update:end -->\n"
+
+
+def test_summary_lists_issues_new_since_the_previous_run(tmp_path: Path) -> None:
+    first = publish(ROWS, tmp_path, now=FIRST_RUN)
+
+    outcome = publish([*ROWS, row("Q100", "1000", movie="11", tv="22")], tmp_path, now=NEXT_DAY)
+
+    assert "New since the last run" not in first.report
+    assert "### New since the last run (1)" in outcome.report
+    assert (
+        "- movie and TV series: [Q100](https://www.wikidata.org/wiki/Q100): TMDB" in outcome.report
+    )
+
+    again = publish([*ROWS, row("Q100", "1000", movie="11", tv="22")], tmp_path, now=NEXT_DAY)
+
+    assert again.status == "unchanged"
+    assert "### New since the last run (0)\n\nNothing new." in again.report

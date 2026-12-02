@@ -6,7 +6,10 @@ the property to look at.
 
 from __future__ import annotations
 
+import json
+from collections.abc import Mapping
 from dataclasses import dataclass
+from typing import Any
 
 from filmweb_ids.build import QID_RE, BuildResult, Field
 from filmweb_ids.output import stats
@@ -17,6 +20,15 @@ PROPERTIES: dict[Field, str] = {"filmweb": "P5032", "imdb": "P345", "tmdb": "P49
 # GitHub caps a step summary at 1 MiB; long lists are cut well before that.
 MAX_LIST_ITEMS = 500
 
+# Issue lists of meta.json, and how a new entry in each is introduced in the run summary.
+ISSUE_LISTS = {
+    "multipleValues": "to fix",
+    "sharedValues": "to fix",
+    "invalidValues": "to fix",
+    "movieAndTv": "movie and TV series",
+    "severalWorks": "several works",
+}
+
 
 @dataclass(frozen=True, slots=True)
 class Changes:
@@ -25,7 +37,10 @@ class Changes:
     changed: int
 
 
-def render(result: BuildResult, status: str, changes: Changes | None) -> str:
+def render(
+    result: BuildResult, status: str, changes: Changes | None, new: list[str] | None = None
+) -> str:
+    """The run summary; ``new`` lists the issues the previous run did not have, if it is known."""
     counts = stats(result.titles)
     lines = ["## Filmweb ID map", "", status, ""]
 
@@ -44,6 +59,10 @@ def render(result: BuildResult, status: str, changes: Changes | None) -> str:
             f"Against the published map: {changes.added} added, {changes.removed} removed, "
             f"{changes.changed} changed.",
         ]
+    if new is not None:
+        # Intended cases are not fixes, but a mistake can look like one; a new entry gets a look.
+        lines += ["", f"### New since the last run ({len(new)})", ""]
+        lines += _bullets(new, MAX_LIST_ITEMS) if new else ["Nothing new."]
 
     lines += ["", "### To fix in Wikidata", ""]
     lines += _fixes(result, heading="####", limit=MAX_LIST_ITEMS)
@@ -107,6 +126,22 @@ def _fixes(result: BuildResult, *, heading: str, limit: int | None) -> list[str]
         ],
     )
 
+    movie_and_tv = [
+        f"{_link(issue.item)}: {', '.join(_value('tmdb', value) for value in issue.values)}"
+        for issue in issues.movie_and_tv
+    ]
+    if movie_and_tv:
+        lines += [
+            f"{heading} One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null "
+            f"({len(movie_and_tv)})",
+            "",
+            "TMDB often lists a TV film both as a movie and as a miniseries, and then both IDs are",
+            "right. A wrong ID added to the item looks the same, so each one is worth one check.",
+            "",
+            *_bullets(movie_and_tv, limit),
+            "",
+        ]
+
     several: dict[str, list[str]] = {}
     for issue in issues.several_works:
         values = ", ".join(_value(issue.field, value) for value in issue.values)
@@ -144,6 +179,39 @@ def _fixes(result: BuildResult, *, heading: str, limit: int | None) -> list[str]
             "",
         ]
     return lines
+
+
+def new_issues(previous: Mapping[str, Any] | None, current: Mapping[str, Any]) -> list[str] | None:
+    """Entries of the issue lists in ``meta.json`` that ``previous`` does not have; None without
+    a previous ``meta.json`` to compare with."""
+    if previous is None or not isinstance(previous.get("issues"), dict):
+        return None
+    lines = []
+    for key, kind in ISSUE_LISTS.items():
+        before = previous["issues"].get(key)
+        seen = {_key(entry) for entry in before} if isinstance(before, list) else set()
+        lines += [
+            f"{kind}: {_describe(entry)}"
+            for entry in current["issues"][key]
+            if _key(entry) not in seen
+        ]
+    return lines
+
+
+def _key(entry: object) -> str:
+    return json.dumps(entry, sort_keys=True, ensure_ascii=False)
+
+
+def _describe(entry: Mapping[str, Any]) -> str:
+    """One entry of a ``meta.json`` issue list as a report line."""
+    if "property" in entry:
+        return f"{_link(entry['wikidata'])} {entry['property']}: `{_code(entry['value'])}`"
+    field: Field = entry["field"]
+    if "values" in entry:
+        values = ", ".join(_value(field, value) for value in entry["values"])
+        return f"{_link(entry['wikidata'])}: {LABELS[field]} {values}"
+    items = ", ".join(_link(item) for item in entry["wikidata"])
+    return f"{LABELS[field]} {_value(field, entry['value'])}: {items}"
 
 
 def _value(name: Field, value: str) -> str:

@@ -5,7 +5,9 @@ records, so a lookup by any ID finds at most one title. Where Wikidata gives mor
 answer, the uncertain ID is left out instead of guessed, and every such case is reported so it
 can be fixed at the source. An item Wikidata keeps as several works on purpose (a film in two
 parts, a conflation of language versions, a film series) is the exception: its several IDs are
-left out the same way but reported apart, as nothing to fix.
+left out the same way but reported apart, as nothing to fix. One TMDB movie ID together with one
+TMDB TV series ID is reported apart too: TMDB often lists a TV film both as a movie and as a
+miniseries, though a wrong ID looks the same, so each such item is worth one check.
 """
 
 from __future__ import annotations
@@ -96,6 +98,8 @@ class Issues:
     invalid_values: tuple[InvalidValue, ...] = ()
     several_works: tuple[MultipleValues, ...] = ()
     """Several IDs on an item kept as several works, one for each: left out, but intended."""
+    movie_and_tv: tuple[MultipleValues, ...] = ()
+    """One TMDB movie ID and one TMDB TV series ID on an item: ``tmdb`` is null."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -117,6 +121,7 @@ def build(rows: Iterable[Row]) -> BuildResult:
     items, invalid = _collect(rows)
     multiple: list[MultipleValues] = []
     several_works: list[MultipleValues] = []
+    movie_and_tv: list[MultipleValues] = []
     shared: list[SharedValue] = []
 
     # One value per field within an item.
@@ -125,7 +130,15 @@ def build(rows: Iterable[Row]) -> BuildResult:
         found = several_works if item.several_works else multiple
         filmweb = _single(item.filmweb, qid, "filmweb", found)
         imdb = _single(item.imdb, qid, "imdb", found)
-        tmdb = _single(item.tmdb, qid, "tmdb", multiple if _movie_and_tv(item.tmdb) else found)
+        if _same_number_as_movie_and_tv(item.tmdb):
+            tmdb_found = multiple
+        elif item.several_works:
+            tmdb_found = several_works
+        elif _one_movie_one_tv(item.tmdb):
+            tmdb_found = movie_and_tv
+        else:
+            tmdb_found = multiple
+        tmdb = _single(item.tmdb, qid, "tmdb", tmdb_found)
         if filmweb is not None:
             candidates.append(Title(qid, filmweb, imdb, tmdb))
 
@@ -153,6 +166,7 @@ def build(rows: Iterable[Row]) -> BuildResult:
             several_works=tuple(
                 sorted(several_works, key=lambda issue: (qid_number(issue.item), issue.field))
             ),
+            movie_and_tv=tuple(sorted(movie_and_tv, key=lambda issue: qid_number(issue.item))),
             shared_values=tuple(
                 sorted(shared, key=lambda issue: (issue.field, value_key(issue.value)))
             ),
@@ -186,11 +200,15 @@ def _collect(rows: Iterable[Row]) -> tuple[dict[str, _Item], set[InvalidValue]]:
     return items, invalid
 
 
-def _movie_and_tv(refs: set[TmdbRef]) -> bool:
+def _same_number_as_movie_and_tv(refs: set[TmdbRef]) -> bool:
     """One TMDB number given both as a movie and as a TV series: a copying slip, never intended,
     since TMDB numbers movies and series separately."""
     movies = {ref.id for ref in refs if ref.type == "movie"}
     return any(ref.type == "tv" and ref.id in movies for ref in refs)
+
+
+def _one_movie_one_tv(refs: set[TmdbRef]) -> bool:
+    return len(refs) == 2 and {ref.type for ref in refs} == {"movie", "tv"}
 
 
 def _single[T](values: set[T], qid: str, name: Field, multiple: list[MultipleValues]) -> T | None:

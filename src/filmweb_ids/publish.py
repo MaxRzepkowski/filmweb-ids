@@ -49,34 +49,34 @@ def publish(
     result = build(rows)
     mapping_text = render_mapping(result.titles)
     meta_path = out_dir / META_FILE
+    meta = meta_content(result)
 
     previous_text = _read(out_dir / MAPPING_FILE)
     changes = _changes(previous_text, mapping_text)
+    previous_meta_text = _read(meta_path)
+    previous_meta = None if previous_meta_text is None else meta_without_date(previous_meta_text)
+    new = report.new_issues(previous_meta, meta)
 
     try:
         guard.check(mapping_text, previous_text, max_drop)
     except guard.GuardError as error:
         problems = "\n".join(f"- {problem}" for problem in error.problems)
         status = f"**Not published.** The published map stays as it was:\n\n{problems}"
-        return Outcome("rejected", report.render(result, status, changes))
+        return Outcome("rejected", report.render(result, status, changes, new))
 
     files = {out_dir / SCHEMA_FILE: schema_text(), out_dir / MAPPING_FILE: mapping_text}
     if fixes_path is not None:
         files[fixes_path] = report.render_fixes(result)
-    meta = meta_content(result)
-    previous_meta_text = _read(meta_path)
-    unchanged = (
-        all(_read(path) == text for path, text in files.items())
-        and previous_meta_text is not None
-        and meta_without_date(previous_meta_text) == meta
-    )
+    unchanged = all(_read(path) == text for path, text in files.items()) and previous_meta == meta
     if unchanged:
-        outcome = Outcome("unchanged", report.render(result, "No changes in Wikidata.", changes))
+        outcome = Outcome(
+            "unchanged", report.render(result, "No changes in Wikidata.", changes, new)
+        )
     else:
         for path, text in files.items():
             write_atomic(path, text)
         write_atomic(meta_path, render_meta(meta, _utc(now)))
-        outcome = Outcome("updated", report.render(result, "Map updated.", changes))
+        outcome = Outcome("updated", report.render(result, "Map updated.", changes, new))
 
     if readme_path is not None:
         readme.refresh(readme_path, meta_path)

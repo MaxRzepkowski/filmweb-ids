@@ -85,11 +85,15 @@ uncertain ID is left out and the case is listed in [`WIKIDATA-FIXES.md`](WIKIDAT
 |---|---|
 | several Filmweb IDs on one item | the title is left out |
 | several IMDb IDs on one item | `imdb` is `null` |
-| several TMDB IDs on one item, a movie and a TV series together included | `tmdb` is `null` |
+| several TMDB IDs on one item | `tmdb` is `null` |
+| exactly one TMDB movie ID and one TMDB TV series ID on one item | `tmdb` is `null`, listed in a section of its own: TMDB often lists a TV film both as a movie and as a miniseries, but a wrong ID looks the same, so each one is worth a check |
 | one Filmweb ID on several items | those titles are left out |
 | one IMDb or TMDB ID on several items | it is left out of all of them |
 | a value in a wrong format | the value is ignored |
 | several IDs, one for each work, on an item Wikidata keeps as several works: a [film in two parts](https://www.wikidata.org/wiki/Q127402430), a [conflation](https://www.wikidata.org/wiki/Q14946528) such as language versions shot separately, or a [film series](https://www.wikidata.org/wiki/Q24856) | as above, but listed apart: Wikidata intends it, so there is nothing to fix (one TMDB number given both as a movie and as a TV series is still a fix) |
+
+The summary of each daily run lists every case that is new since the run before, so a new one
+gets a look even in a section of cases that are fine.
 
 Only best-ranked values count: when an item has preferred values for a property, its normal ones
 are skipped, and deprecated values are never used.

@@ -145,6 +145,10 @@ def _issues(issues: Issues) -> dict[str, list[dict[str, Any]]]:
             {"wikidata": issue.item, "field": issue.field, "values": list(issue.values)}
             for issue in issues.several_works
         ],
+        "movieAndTv": [
+            {"wikidata": issue.item, "field": issue.field, "values": list(issue.values)}
+            for issue in issues.movie_and_tv
+        ],
     }
 
 

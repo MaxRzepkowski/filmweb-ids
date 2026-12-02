@@ -104,6 +104,7 @@ def test_meta_puts_the_date_second_and_round_trips_without_it() -> None:
         "multipleValues": [{"wikidata": "Q100", "field": "tmdb", "values": ["movie/11", "tv/22"]}],
         "sharedValues": [{"field": "imdb", "value": "tt0000001", "wikidata": ["Q1", "Q2"]}],
         "invalidValues": [{"wikidata": "Q800", "property": "P4947", "value": "abc"}],
+        "filmInParts": [],
     }
     assert meta_without_date(text) == content
 

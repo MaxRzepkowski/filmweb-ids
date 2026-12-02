@@ -107,6 +107,24 @@ def _fixes(result: BuildResult, *, heading: str, limit: int | None) -> list[str]
         ],
     )
 
+    parts: dict[str, list[str]] = {}
+    for issue in issues.film_in_parts:
+        values = ", ".join(_value(issue.field, value) for value in issue.values)
+        parts.setdefault(issue.item, []).append(f"{LABELS[issue.field]} {values}")
+    if parts:
+        lines += [
+            "<details>",
+            f"<summary>Films in two parts, not mapped ({len(parts)})</summary>",
+            "",
+            "Wikidata keeps each of these as one item (instance of Q127402430) holding the IDs of",
+            "both parts, so there is nothing to fix; the parts have no items of their own.",
+            "",
+            *_bullets([f"{_link(item)}: {'; '.join(text)}" for item, text in parts.items()], limit),
+            "",
+            "</details>",
+            "",
+        ]
+
     without = [
         f"`{title.filmweb}`: {_link(title.wikidata)}"
         for title in result.titles

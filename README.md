@@ -89,6 +89,7 @@ uncertain ID is left out and the case is listed in [`WIKIDATA-FIXES.md`](WIKIDAT
 | one Filmweb ID on several items | those titles are left out |
 | one IMDb or TMDB ID on several items | it is left out of all of them |
 | a value in a wrong format | the value is ignored |
+| several IDs on a [film in two parts](https://www.wikidata.org/wiki/Q127402430), one for each part | as above, but listed apart: Wikidata intends it, so there is nothing to fix |
 
 Only best-ranked values count: when an item has preferred values for a property, its normal ones
 are skipped, and deprecated values are never used.

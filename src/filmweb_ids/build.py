@@ -3,7 +3,9 @@
 Each record holds one Wikidata item with at most one ID of each kind, and no ID appears in two
 records, so a lookup by any ID finds at most one title. Where Wikidata gives more than one
 answer, the uncertain ID is left out instead of guessed, and every such case is reported so it
-can be fixed at the source.
+can be fixed at the source. A film in parts is the exception: Wikidata keeps it as one item with
+the IDs of each part, so its several IDs are left out the same way but reported apart, as
+nothing to fix.
 """
 
 from __future__ import annotations
@@ -92,6 +94,8 @@ class Issues:
     multiple_values: tuple[MultipleValues, ...] = ()
     shared_values: tuple[SharedValue, ...] = ()
     invalid_values: tuple[InvalidValue, ...] = ()
+    film_in_parts: tuple[MultipleValues, ...] = ()
+    """Several IDs on a film in parts, one for each part: left out, but intended in Wikidata."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -106,19 +110,22 @@ class _Item:
     filmweb: set[int] = field(default_factory=set)
     tmdb: set[TmdbRef] = field(default_factory=set)
     imdb: set[str] = field(default_factory=set)
+    in_parts: bool = False
 
 
 def build(rows: Iterable[Row]) -> BuildResult:
     items, invalid = _collect(rows)
     multiple: list[MultipleValues] = []
+    in_parts: list[MultipleValues] = []
     shared: list[SharedValue] = []
 
     # One value per field within an item.
     candidates: list[Title] = []
     for qid, item in items.items():
-        filmweb = _single(item.filmweb, qid, "filmweb", multiple)
-        imdb = _single(item.imdb, qid, "imdb", multiple)
-        tmdb = _single(item.tmdb, qid, "tmdb", multiple)
+        found = in_parts if item.in_parts else multiple
+        filmweb = _single(item.filmweb, qid, "filmweb", found)
+        imdb = _single(item.imdb, qid, "imdb", found)
+        tmdb = _single(item.tmdb, qid, "tmdb", found)
         if filmweb is not None:
             candidates.append(Title(qid, filmweb, imdb, tmdb))
 
@@ -143,6 +150,9 @@ def build(rows: Iterable[Row]) -> BuildResult:
             multiple_values=tuple(
                 sorted(multiple, key=lambda issue: (qid_number(issue.item), issue.field))
             ),
+            film_in_parts=tuple(
+                sorted(in_parts, key=lambda issue: (qid_number(issue.item), issue.field))
+            ),
             shared_values=tuple(
                 sorted(shared, key=lambda issue: (issue.field, value_key(issue.value)))
             ),
@@ -163,6 +173,8 @@ def _collect(rows: Iterable[Row]) -> tuple[dict[str, _Item], set[InvalidValue]]:
             invalid.add(InvalidValue(row.item, "item", row.item))
             continue
         item = items[qid]
+        if row.parts:
+            item.in_parts = True
         for prop, value in (
             (FILMWEB, row.filmweb),
             (TMDB_MOVIE, row.tmdb_movie),

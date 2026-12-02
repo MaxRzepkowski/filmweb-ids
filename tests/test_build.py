@@ -189,7 +189,7 @@ def test_malformed_value_does_not_count_as_a_second_id() -> None:
 
 def test_subject_that_is_not_an_item_is_reported() -> None:
     uri = "http://www.wikidata.org/entity/P123"
-    result = build([Row(uri, "1", "", "", "")])
+    result = build([Row(uri, "1", "", "", "", "")])
 
     assert result.titles == ()
     assert result.issues.invalid_values == (InvalidValue(uri, "item", uri),)
@@ -218,3 +218,46 @@ def test_duplicate_rows_change_nothing() -> None:
     rows = [row("Q1", "1", movie="5", imdb="tt0000001")]
 
     assert build(rows * 3) == build(rows)
+
+
+def test_film_in_parts_keeps_its_several_ids_out_of_the_fixes() -> None:
+    result = build(
+        [
+            row("Q1100", "11001", movie="551", imdb="tt0001100", parts="true"),
+            row("Q1100", "11002", movie="552", imdb="tt0001100", parts="true"),
+        ]
+    )
+
+    assert result.titles == ()
+    assert result.issues.multiple_values == ()
+    assert result.issues.film_in_parts == (
+        MultipleValues("Q1100", "filmweb", ("11001", "11002")),
+        MultipleValues("Q1100", "tmdb", ("movie/551", "movie/552")),
+    )
+
+
+def test_film_in_parts_with_one_filmweb_id_is_mapped_without_the_parts_tmdb() -> None:
+    result = build(
+        [
+            row("Q1200", "12000", movie="561", parts="true"),
+            row("Q1200", "12000", movie="562", parts="true"),
+        ]
+    )
+
+    assert result.titles == (Title("Q1200", 12000, None, None),)
+    assert result.issues.film_in_parts == (
+        MultipleValues("Q1200", "tmdb", ("movie/561", "movie/562")),
+    )
+    assert result.issues.multiple_values == ()
+
+
+def test_film_in_parts_still_reports_ids_shared_with_other_items() -> None:
+    result = build(
+        [
+            row("Q1300", "13000", imdb="tt0001300", parts="true"),
+            row("Q1301", "13001", imdb="tt0001300"),
+        ]
+    )
+
+    assert result.issues.shared_values == (SharedValue("imdb", "tt0001300", ("Q1300", "Q1301")),)
+    assert result.issues.film_in_parts == ()

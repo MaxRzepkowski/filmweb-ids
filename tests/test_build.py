@@ -80,11 +80,38 @@ def test_several_tmdb_movie_ids_on_one_item_give_null() -> None:
     )
 
 
-def test_tmdb_movie_and_tv_on_one_item_give_null() -> None:
+def test_one_tmdb_movie_and_one_tv_series_give_null_and_are_listed_apart() -> None:
     result = build([row("Q100", "1000", movie="11", tv="22", imdb="tt0000100")])
 
     assert result.titles == (Title("Q100", 1000, "tt0000100", None),)
-    assert result.issues.multiple_values == (MultipleValues("Q100", "tmdb", ("movie/11", "tv/22")),)
+    assert result.issues.multiple_values == ()
+    assert result.issues.movie_and_tv == (MultipleValues("Q100", "tmdb", ("movie/11", "tv/22")),)
+
+
+def test_more_tmdb_ids_than_one_movie_and_one_tv_series_are_a_fix() -> None:
+    result = build(
+        [
+            row("Q101", "1010", movie="11", tv="22"),
+            row("Q101", "1010", movie="12", tv="22"),
+        ]
+    )
+
+    assert result.issues.movie_and_tv == ()
+    assert result.issues.multiple_values == (
+        MultipleValues("Q101", "tmdb", ("movie/11", "movie/12", "tv/22")),
+    )
+
+
+def test_movie_and_tv_series_on_several_works_stay_with_several_works() -> None:
+    result = build(
+        [
+            row("Q102", "1020", movie="11", several=CONFLATION),
+            row("Q102", "1020", tv="22", several=CONFLATION),
+        ]
+    )
+
+    assert result.issues.movie_and_tv == ()
+    assert result.issues.several_works == (MultipleValues("Q102", "tmdb", ("movie/11", "tv/22")),)
 
 
 def test_filmweb_id_on_several_items_leaves_the_items_out() -> None:

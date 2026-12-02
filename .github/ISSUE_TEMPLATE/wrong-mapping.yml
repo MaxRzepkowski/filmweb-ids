@@ -1,0 +1,39 @@
+name: Wrong or missing mapping
+description: A Filmweb ID points to the wrong title, or has no TMDB or IMDb ID.
+title: "Filmweb ID "
+labels: [mapping]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The map is built from Wikidata only, so the fix is an edit in Wikidata, not in this
+        repository. If you can, make it yourself (see the README); the next daily run picks it up.
+        Otherwise describe the problem below. Please do not include personal data.
+  - type: input
+    id: filmweb
+    attributes:
+      label: Filmweb ID
+      description: The number at the end of the Filmweb title URL.
+      placeholder: "187"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected TMDB or IMDb ID
+      description: For TMDB, say whether it is a movie or a TV series.
+      placeholder: "TMDB movie 597, IMDb tt0120338"
+    validations:
+      required: true
+  - type: input
+    id: wikidata
+    attributes:
+      label: Wikidata item, if you know it
+      placeholder: "Q44578"
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong
+      description: What the map says now, and how you know the expected ID is right.
+    validations:
+      required: true

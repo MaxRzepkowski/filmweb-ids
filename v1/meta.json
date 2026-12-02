@@ -1,0 +1,2891 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T15:28:41Z",
+  "source": {
+    "name": "Wikidata",
+    "endpoint": "https://query.wikidata.org/sparql",
+    "query": "SELECT ?item ?fw ?tm ?tv ?imdb WHERE {\n  ?item wdt:P5032 ?fw .\n  OPTIONAL { ?item wdt:P4947 ?tm }\n  OPTIONAL { ?item wdt:P4983 ?tv }\n  OPTIONAL { ?item wdt:P345 ?imdb }\n}\n"
+  },
+  "counts": {
+    "titles": 60354,
+    "withTmdb": 57241,
+    "withTmdbMovie": 55211,
+    "withTmdbTv": 2030,
+    "withImdbOnly": 2604,
+    "withoutTmdbOrImdb": 509
+  },
+  "issues": {
+    "multipleValues": [
+      {
+        "wikidata": "Q18442",
+        "field": "tmdb",
+        "values": [
+          "movie/59050",
+          "tv/42700"
+        ]
+      },
+      {
+        "wikidata": "Q64535",
+        "field": "tmdb",
+        "values": [
+          "movie/56765",
+          "tv/18961"
+        ]
+      },
+      {
+        "wikidata": "Q93542",
+        "field": "tmdb",
+        "values": [
+          "movie/65584",
+          "tv/63128"
+        ]
+      },
+      {
+        "wikidata": "Q93663",
+        "field": "tmdb",
+        "values": [
+          "movie/38516",
+          "tv/42693"
+        ]
+      },
+      {
+        "wikidata": "Q130627",
+        "field": "tmdb",
+        "values": [
+          "movie/732315",
+          "tv/886"
+        ]
+      },
+      {
+        "wikidata": "Q151597",
+        "field": "imdb",
+        "values": [
+          "tt0188863",
+          "tt0195888"
+        ]
+      },
+      {
+        "wikidata": "Q158159",
+        "field": "tmdb",
+        "values": [
+          "movie/23190",
+          "tv/18408"
+        ]
+      },
+      {
+        "wikidata": "Q232121",
+        "field": "tmdb",
+        "values": [
+          "movie/1598347",
+          "tv/235886"
+        ]
+      },
+      {
+        "wikidata": "Q252568",
+        "field": "tmdb",
+        "values": [
+          "movie/19665",
+          "tv/9345"
+        ]
+      },
+      {
+        "wikidata": "Q256901",
+        "field": "tmdb",
+        "values": [
+          "movie/346566",
+          "tv/75686"
+        ]
+      },
+      {
+        "wikidata": "Q261568",
+        "field": "tmdb",
+        "values": [
+          "movie/31858",
+          "tv/32654"
+        ]
+      },
+      {
+        "wikidata": "Q262056",
+        "field": "tmdb",
+        "values": [
+          "movie/130983",
+          "tv/17088"
+        ]
+      },
+      {
+        "wikidata": "Q264901",
+        "field": "tmdb",
+        "values": [
+          "movie/17663",
+          "tv/5874"
+        ]
+      },
+      {
+        "wikidata": "Q316732",
+        "field": "tmdb",
+        "values": [
+          "movie/290088",
+          "tv/77984"
+        ]
+      },
+      {
+        "wikidata": "Q324817",
+        "field": "tmdb",
+        "values": [
+          "movie/194139",
+          "tv/54556"
+        ]
+      },
+      {
+        "wikidata": "Q381992",
+        "field": "tmdb",
+        "values": [
+          "movie/1607562",
+          "tv/78946"
+        ]
+      },
+      {
+        "wikidata": "Q388093",
+        "field": "tmdb",
+        "values": [
+          "movie/61302",
+          "tv/13473"
+        ]
+      },
+      {
+        "wikidata": "Q439153",
+        "field": "tmdb",
+        "values": [
+          "movie/42587",
+          "tv/24805"
+        ]
+      },
+      {
+        "wikidata": "Q459427",
+        "field": "tmdb",
+        "values": [
+          "movie/1507941",
+          "tv/119184"
+        ]
+      },
+      {
+        "wikidata": "Q467155",
+        "field": "tmdb",
+        "values": [
+          "movie/6962",
+          "tv/89846"
+        ]
+      },
+      {
+        "wikidata": "Q468278",
+        "field": "tmdb",
+        "values": [
+          "movie/573076",
+          "tv/573076"
+        ]
+      },
+      {
+        "wikidata": "Q473554",
+        "field": "imdb",
+        "values": [
+          "tt0023002",
+          "tt9731436",
+          "tt9731440"
+        ]
+      },
+      {
+        "wikidata": "Q473554",
+        "field": "tmdb",
+        "values": [
+          "movie/3474",
+          "movie/113630",
+          "movie/191453"
+        ]
+      },
+      {
+        "wikidata": "Q476295",
+        "field": "tmdb",
+        "values": [
+          "movie/2394",
+          "tv/111688"
+        ]
+      },
+      {
+        "wikidata": "Q500032",
+        "field": "filmweb",
+        "values": [
+          "99251",
+          "607351"
+        ]
+      },
+      {
+        "wikidata": "Q547102",
+        "field": "tmdb",
+        "values": [
+          "movie/50254",
+          "tv/47940"
+        ]
+      },
+      {
+        "wikidata": "Q556119",
+        "field": "tmdb",
+        "values": [
+          "movie/42853",
+          "tv/19401"
+        ]
+      },
+      {
+        "wikidata": "Q575998",
+        "field": "tmdb",
+        "values": [
+          "movie/118662",
+          "tv/42699"
+        ]
+      },
+      {
+        "wikidata": "Q614950",
+        "field": "tmdb",
+        "values": [
+          "movie/2331",
+          "tv/47059"
+        ]
+      },
+      {
+        "wikidata": "Q615979",
+        "field": "tmdb",
+        "values": [
+          "movie/20123",
+          "tv/102692"
+        ]
+      },
+      {
+        "wikidata": "Q617847",
+        "field": "tmdb",
+        "values": [
+          "movie/11910",
+          "tv/4475"
+        ]
+      },
+      {
+        "wikidata": "Q622661",
+        "field": "tmdb",
+        "values": [
+          "movie/25741",
+          "tv/40134"
+        ]
+      },
+      {
+        "wikidata": "Q632532",
+        "field": "tmdb",
+        "values": [
+          "movie/1588436",
+          "tv/75658"
+        ]
+      },
+      {
+        "wikidata": "Q639420",
+        "field": "imdb",
+        "values": [
+          "tt0061474",
+          "tt6884052"
+        ]
+      },
+      {
+        "wikidata": "Q643480",
+        "field": "imdb",
+        "values": [
+          "tt0017970",
+          "tt0130760"
+        ]
+      },
+      {
+        "wikidata": "Q644001",
+        "field": "tmdb",
+        "values": [
+          "movie/87689",
+          "tv/234979"
+        ]
+      },
+      {
+        "wikidata": "Q647130",
+        "field": "imdb",
+        "values": [
+          "tt2007993",
+          "tt4164468"
+        ]
+      },
+      {
+        "wikidata": "Q647130",
+        "field": "tmdb",
+        "values": [
+          "movie/98344",
+          "movie/313230"
+        ]
+      },
+      {
+        "wikidata": "Q662261",
+        "field": "tmdb",
+        "values": [
+          "movie/75470",
+          "tv/42822"
+        ]
+      },
+      {
+        "wikidata": "Q686902",
+        "field": "tmdb",
+        "values": [
+          "movie/26813",
+          "tv/89696"
+        ]
+      },
+      {
+        "wikidata": "Q693798",
+        "field": "tmdb",
+        "values": [
+          "movie/42837",
+          "movie/156326"
+        ]
+      },
+      {
+        "wikidata": "Q697203",
+        "field": "tmdb",
+        "values": [
+          "movie/1500709",
+          "tv/9687"
+        ]
+      },
+      {
+        "wikidata": "Q701207",
+        "field": "tmdb",
+        "values": [
+          "movie/731709",
+          "tv/4961"
+        ]
+      },
+      {
+        "wikidata": "Q701947",
+        "field": "tmdb",
+        "values": [
+          "movie/11188",
+          "tv/115738"
+        ]
+      },
+      {
+        "wikidata": "Q709637",
+        "field": "tmdb",
+        "values": [
+          "movie/608282",
+          "tv/23956"
+        ]
+      },
+      {
+        "wikidata": "Q713578",
+        "field": "tmdb",
+        "values": [
+          "movie/404146",
+          "tv/35257"
+        ]
+      },
+      {
+        "wikidata": "Q727583",
+        "field": "tmdb",
+        "values": [
+          "movie/258236",
+          "tv/15895"
+        ]
+      },
+      {
+        "wikidata": "Q732862",
+        "field": "tmdb",
+        "values": [
+          "movie/108672",
+          "tv/334443"
+        ]
+      },
+      {
+        "wikidata": "Q743288",
+        "field": "tmdb",
+        "values": [
+          "movie/79510",
+          "tv/340476"
+        ]
+      },
+      {
+        "wikidata": "Q772741",
+        "field": "tmdb",
+        "values": [
+          "movie/1430807",
+          "tv/72954"
+        ]
+      },
+      {
+        "wikidata": "Q779488",
+        "field": "tmdb",
+        "values": [
+          "movie/35979",
+          "tv/41961"
+        ]
+      },
+      {
+        "wikidata": "Q796830",
+        "field": "tmdb",
+        "values": [
+          "movie/1638625",
+          "tv/43065"
+        ]
+      },
+      {
+        "wikidata": "Q800014",
+        "field": "tmdb",
+        "values": [
+          "movie/123115",
+          "tv/82355"
+        ]
+      },
+      {
+        "wikidata": "Q805874",
+        "field": "tmdb",
+        "values": [
+          "movie/294148",
+          "tv/43793"
+        ]
+      },
+      {
+        "wikidata": "Q810855",
+        "field": "tmdb",
+        "values": [
+          "movie/93560",
+          "tv/329937"
+        ]
+      },
+      {
+        "wikidata": "Q811980",
+        "field": "tmdb",
+        "values": [
+          "movie/444509",
+          "movie/463497",
+          "movie/463498"
+        ]
+      },
+      {
+        "wikidata": "Q819485",
+        "field": "tmdb",
+        "values": [
+          "movie/89812",
+          "movie/557011"
+        ]
+      },
+      {
+        "wikidata": "Q828244",
+        "field": "tmdb",
+        "values": [
+          "movie/55224",
+          "tv/326650"
+        ]
+      },
+      {
+        "wikidata": "Q835126",
+        "field": "tmdb",
+        "values": [
+          "movie/11776",
+          "tv/74287"
+        ]
+      },
+      {
+        "wikidata": "Q838306",
+        "field": "tmdb",
+        "values": [
+          "movie/30968",
+          "tv/6268"
+        ]
+      },
+      {
+        "wikidata": "Q845176",
+        "field": "tmdb",
+        "values": [
+          "movie/29266",
+          "tv/29266"
+        ]
+      },
+      {
+        "wikidata": "Q888349",
+        "field": "tmdb",
+        "values": [
+          "movie/22747",
+          "tv/4678"
+        ]
+      },
+      {
+        "wikidata": "Q893922",
+        "field": "tmdb",
+        "values": [
+          "movie/55047",
+          "tv/46961"
+        ]
+      },
+      {
+        "wikidata": "Q923497",
+        "field": "tmdb",
+        "values": [
+          "movie/104604",
+          "tv/2948"
+        ]
+      },
+      {
+        "wikidata": "Q925807",
+        "field": "tmdb",
+        "values": [
+          "movie/275613",
+          "tv/111718"
+        ]
+      },
+      {
+        "wikidata": "Q927919",
+        "field": "tmdb",
+        "values": [
+          "movie/964",
+          "movie/1153281"
+        ]
+      },
+      {
+        "wikidata": "Q929582",
+        "field": "tmdb",
+        "values": [
+          "movie/11316",
+          "tv/39641"
+        ]
+      },
+      {
+        "wikidata": "Q935505",
+        "field": "tmdb",
+        "values": [
+          "movie/58430",
+          "tv/79010"
+        ]
+      },
+      {
+        "wikidata": "Q941279",
+        "field": "imdb",
+        "values": [
+          "tt0026564",
+          "tt0026577"
+        ]
+      },
+      {
+        "wikidata": "Q941279",
+        "field": "tmdb",
+        "values": [
+          "movie/32543",
+          "movie/265927"
+        ]
+      },
+      {
+        "wikidata": "Q942603",
+        "field": "tmdb",
+        "values": [
+          "movie/18860",
+          "tv/101656"
+        ]
+      },
+      {
+        "wikidata": "Q947338",
+        "field": "tmdb",
+        "values": [
+          "movie/15941",
+          "tv/83734"
+        ]
+      },
+      {
+        "wikidata": "Q980415",
+        "field": "imdb",
+        "values": [
+          "tt0388495",
+          "tt0420286"
+        ]
+      },
+      {
+        "wikidata": "Q996184",
+        "field": "imdb",
+        "values": [
+          "tt0028736",
+          "tt0205837"
+        ]
+      },
+      {
+        "wikidata": "Q1066743",
+        "field": "tmdb",
+        "values": [
+          "movie/62053",
+          "tv/3817"
+        ]
+      },
+      {
+        "wikidata": "Q1071675",
+        "field": "tmdb",
+        "values": [
+          "movie/434900",
+          "tv/10860"
+        ]
+      },
+      {
+        "wikidata": "Q1082153",
+        "field": "tmdb",
+        "values": [
+          "movie/27935",
+          "tv/263376"
+        ]
+      },
+      {
+        "wikidata": "Q1089364",
+        "field": "tmdb",
+        "values": [
+          "movie/119933",
+          "tv/48625"
+        ]
+      },
+      {
+        "wikidata": "Q1132231",
+        "field": "imdb",
+        "values": [
+          "tt0078643",
+          "tt11112452"
+        ]
+      },
+      {
+        "wikidata": "Q1134766",
+        "field": "tmdb",
+        "values": [
+          "movie/894129",
+          "tv/261874"
+        ]
+      },
+      {
+        "wikidata": "Q1139311",
+        "field": "tmdb",
+        "values": [
+          "movie/1676821",
+          "tv/43107"
+        ]
+      },
+      {
+        "wikidata": "Q1148466",
+        "field": "filmweb",
+        "values": [
+          "409370",
+          "525298"
+        ]
+      },
+      {
+        "wikidata": "Q1151438",
+        "field": "tmdb",
+        "values": [
+          "movie/143823",
+          "tv/1154"
+        ]
+      },
+      {
+        "wikidata": "Q1154213",
+        "field": "tmdb",
+        "values": [
+          "movie/239227",
+          "tv/51693"
+        ]
+      },
+      {
+        "wikidata": "Q1170340",
+        "field": "tmdb",
+        "values": [
+          "movie/267777",
+          "tv/308583"
+        ]
+      },
+      {
+        "wikidata": "Q1192521",
+        "field": "tmdb",
+        "values": [
+          "movie/1702819",
+          "tv/23731"
+        ]
+      },
+      {
+        "wikidata": "Q1192761",
+        "field": "tmdb",
+        "values": [
+          "movie/1595133",
+          "tv/285087"
+        ]
+      },
+      {
+        "wikidata": "Q1196717",
+        "field": "tmdb",
+        "values": [
+          "movie/13396",
+          "tv/336035"
+        ]
+      },
+      {
+        "wikidata": "Q1197195",
+        "field": "tmdb",
+        "values": [
+          "movie/281749",
+          "tv/308651"
+        ]
+      },
+      {
+        "wikidata": "Q1197323",
+        "field": "tmdb",
+        "values": [
+          "movie/249743",
+          "tv/318820"
+        ]
+      },
+      {
+        "wikidata": "Q1197841",
+        "field": "tmdb",
+        "values": [
+          "movie/208982",
+          "tv/42799"
+        ]
+      },
+      {
+        "wikidata": "Q1198225",
+        "field": "tmdb",
+        "values": [
+          "movie/4196",
+          "tv/74655"
+        ]
+      },
+      {
+        "wikidata": "Q1199710",
+        "field": "tmdb",
+        "values": [
+          "movie/416931",
+          "tv/344004"
+        ]
+      },
+      {
+        "wikidata": "Q1210893",
+        "field": "tmdb",
+        "values": [
+          "movie/584549",
+          "tv/63915"
+        ]
+      },
+      {
+        "wikidata": "Q1210925",
+        "field": "tmdb",
+        "values": [
+          "movie/300882",
+          "tv/310866"
+        ]
+      },
+      {
+        "wikidata": "Q1211339",
+        "field": "tmdb",
+        "values": [
+          "movie/2734",
+          "tv/49027"
+        ]
+      },
+      {
+        "wikidata": "Q1211351",
+        "field": "tmdb",
+        "values": [
+          "movie/2707",
+          "tv/79009"
+        ]
+      },
+      {
+        "wikidata": "Q1212400",
+        "field": "tmdb",
+        "values": [
+          "movie/280050",
+          "tv/321213"
+        ]
+      },
+      {
+        "wikidata": "Q1212640",
+        "field": "tmdb",
+        "values": [
+          "movie/264783",
+          "tv/308571"
+        ]
+      },
+      {
+        "wikidata": "Q1213669",
+        "field": "tmdb",
+        "values": [
+          "movie/265624",
+          "tv/318699"
+        ]
+      },
+      {
+        "wikidata": "Q1214064",
+        "field": "tmdb",
+        "values": [
+          "movie/44151",
+          "tv/303666"
+        ]
+      },
+      {
+        "wikidata": "Q1216509",
+        "field": "tmdb",
+        "values": [
+          "movie/290196",
+          "tv/77620"
+        ]
+      },
+      {
+        "wikidata": "Q1217937",
+        "field": "tmdb",
+        "values": [
+          "movie/41764",
+          "tv/71752"
+        ]
+      },
+      {
+        "wikidata": "Q1218101",
+        "field": "tmdb",
+        "values": [
+          "movie/119900",
+          "tv/91010"
+        ]
+      },
+      {
+        "wikidata": "Q1219427",
+        "field": "tmdb",
+        "values": [
+          "movie/25255",
+          "tv/84392"
+        ]
+      },
+      {
+        "wikidata": "Q1219739",
+        "field": "tmdb",
+        "values": [
+          "movie/3003",
+          "tv/46999"
+        ]
+      },
+      {
+        "wikidata": "Q1239446",
+        "field": "tmdb",
+        "values": [
+          "movie/339470",
+          "tv/101393"
+        ]
+      },
+      {
+        "wikidata": "Q1256719",
+        "field": "tmdb",
+        "values": [
+          "movie/306975",
+          "tv/318834"
+        ]
+      },
+      {
+        "wikidata": "Q1261875",
+        "field": "imdb",
+        "values": [
+          "tt0062082",
+          "tt0062243"
+        ]
+      },
+      {
+        "wikidata": "Q1304431",
+        "field": "imdb",
+        "values": [
+          "tt0099040",
+          "tt0205612"
+        ]
+      },
+      {
+        "wikidata": "Q1306444",
+        "field": "tmdb",
+        "values": [
+          "movie/427105",
+          "tv/91360"
+        ]
+      },
+      {
+        "wikidata": "Q1306698",
+        "field": "tmdb",
+        "values": [
+          "movie/167332",
+          "tv/313515"
+        ]
+      },
+      {
+        "wikidata": "Q1336309",
+        "field": "tmdb",
+        "values": [
+          "movie/92819",
+          "tv/822"
+        ]
+      },
+      {
+        "wikidata": "Q1340225",
+        "field": "tmdb",
+        "values": [
+          "movie/96641",
+          "tv/6416"
+        ]
+      },
+      {
+        "wikidata": "Q1432222",
+        "field": "tmdb",
+        "values": [
+          "movie/60779",
+          "tv/43732"
+        ]
+      },
+      {
+        "wikidata": "Q1433318",
+        "field": "imdb",
+        "values": [
+          "tt0023046",
+          "tt0165558"
+        ]
+      },
+      {
+        "wikidata": "Q1433318",
+        "field": "tmdb",
+        "values": [
+          "movie/250047",
+          "movie/557352"
+        ]
+      },
+      {
+        "wikidata": "Q1488686",
+        "field": "tmdb",
+        "values": [
+          "movie/267982",
+          "tv/66500"
+        ]
+      },
+      {
+        "wikidata": "Q1526706",
+        "field": "tmdb",
+        "values": [
+          "movie/74095",
+          "tv/110458"
+        ]
+      },
+      {
+        "wikidata": "Q1536346",
+        "field": "tmdb",
+        "values": [
+          "movie/30673",
+          "tv/51401"
+        ]
+      },
+      {
+        "wikidata": "Q1536666",
+        "field": "tmdb",
+        "values": [
+          "movie/3048",
+          "tv/3405"
+        ]
+      },
+      {
+        "wikidata": "Q1542030",
+        "field": "imdb",
+        "values": [
+          "tt0249301",
+          "tt0323236"
+        ]
+      },
+      {
+        "wikidata": "Q1557112",
+        "field": "filmweb",
+        "values": [
+          "242965",
+          "415118"
+        ]
+      },
+      {
+        "wikidata": "Q1572274",
+        "field": "tmdb",
+        "values": [
+          "movie/8972",
+          "tv/201245"
+        ]
+      },
+      {
+        "wikidata": "Q1644080",
+        "field": "tmdb",
+        "values": [
+          "movie/265390",
+          "tv/82105"
+        ]
+      },
+      {
+        "wikidata": "Q1651116",
+        "field": "tmdb",
+        "values": [
+          "movie/168063",
+          "tv/82349"
+        ]
+      },
+      {
+        "wikidata": "Q1658943",
+        "field": "tmdb",
+        "values": [
+          "movie/46915",
+          "tv/49024"
+        ]
+      },
+      {
+        "wikidata": "Q1659340",
+        "field": "tmdb",
+        "values": [
+          "movie/441361",
+          "tv/8826"
+        ]
+      },
+      {
+        "wikidata": "Q1672088",
+        "field": "tmdb",
+        "values": [
+          "movie/2526",
+          "tv/40185"
+        ]
+      },
+      {
+        "wikidata": "Q1680871",
+        "field": "tmdb",
+        "values": [
+          "movie/110923",
+          "tv/299855"
+        ]
+      },
+      {
+        "wikidata": "Q1718741",
+        "field": "tmdb",
+        "values": [
+          "movie/238111",
+          "tv/96454"
+        ]
+      },
+      {
+        "wikidata": "Q1743872",
+        "field": "tmdb",
+        "values": [
+          "movie/18881",
+          "tv/80219"
+        ]
+      },
+      {
+        "wikidata": "Q1747644",
+        "field": "tmdb",
+        "values": [
+          "movie/47277",
+          "tv/196686"
+        ]
+      },
+      {
+        "wikidata": "Q1750421",
+        "field": "tmdb",
+        "values": [
+          "movie/32694",
+          "tv/41917"
+        ]
+      },
+      {
+        "wikidata": "Q1764329",
+        "field": "tmdb",
+        "values": [
+          "movie/25283",
+          "tv/75477"
+        ]
+      },
+      {
+        "wikidata": "Q1767071",
+        "field": "tmdb",
+        "values": [
+          "movie/213790",
+          "tv/7198"
+        ]
+      },
+      {
+        "wikidata": "Q1767760",
+        "field": "tmdb",
+        "values": [
+          "movie/3105",
+          "tv/100384"
+        ]
+      },
+      {
+        "wikidata": "Q1877223",
+        "field": "tmdb",
+        "values": [
+          "movie/14531",
+          "tv/20786"
+        ]
+      },
+      {
+        "wikidata": "Q1878704",
+        "field": "tmdb",
+        "values": [
+          "movie/276300",
+          "tv/3937"
+        ]
+      },
+      {
+        "wikidata": "Q1887302",
+        "field": "tmdb",
+        "values": [
+          "movie/290870",
+          "tv/105264"
+        ]
+      },
+      {
+        "wikidata": "Q1950773",
+        "field": "tmdb",
+        "values": [
+          "movie/1008421",
+          "tv/40137"
+        ]
+      },
+      {
+        "wikidata": "Q1958080",
+        "field": "tmdb",
+        "values": [
+          "movie/988842",
+          "tv/71374"
+        ]
+      },
+      {
+        "wikidata": "Q1985317",
+        "field": "imdb",
+        "values": [
+          "tt0774302",
+          "tt1224372"
+        ]
+      },
+      {
+        "wikidata": "Q2026642",
+        "field": "tmdb",
+        "values": [
+          "movie/295513",
+          "tv/90578"
+        ]
+      },
+      {
+        "wikidata": "Q2056858",
+        "field": "imdb",
+        "values": [
+          "tt0202397",
+          "tt0288615"
+        ]
+      },
+      {
+        "wikidata": "Q2056858",
+        "field": "tmdb",
+        "values": [
+          "movie/539091",
+          "movie/832013"
+        ]
+      },
+      {
+        "wikidata": "Q2077551",
+        "field": "tmdb",
+        "values": [
+          "movie/49426",
+          "tv/80346"
+        ]
+      },
+      {
+        "wikidata": "Q2091643",
+        "field": "tmdb",
+        "values": [
+          "movie/131478",
+          "tv/40705"
+        ]
+      },
+      {
+        "wikidata": "Q2113520",
+        "field": "tmdb",
+        "values": [
+          "movie/323160",
+          "tv/303700"
+        ]
+      },
+      {
+        "wikidata": "Q2159982",
+        "field": "tmdb",
+        "values": [
+          "movie/62119",
+          "tv/101962"
+        ]
+      },
+      {
+        "wikidata": "Q2203117",
+        "field": "tmdb",
+        "values": [
+          "movie/55265",
+          "tv/110471"
+        ]
+      },
+      {
+        "wikidata": "Q2251743",
+        "field": "tmdb",
+        "values": [
+          "movie/5150",
+          "tv/42073"
+        ]
+      },
+      {
+        "wikidata": "Q2254817",
+        "field": "tmdb",
+        "values": [
+          "movie/15475",
+          "tv/76486"
+        ]
+      },
+      {
+        "wikidata": "Q2276028",
+        "field": "tmdb",
+        "values": [
+          "movie/1757051",
+          "tv/19640"
+        ]
+      },
+      {
+        "wikidata": "Q2278391",
+        "field": "tmdb",
+        "values": [
+          "movie/584549",
+          "movie/610470",
+          "tv/261216"
+        ]
+      },
+      {
+        "wikidata": "Q2322509",
+        "field": "tmdb",
+        "values": [
+          "movie/40724",
+          "tv/15847"
+        ]
+      },
+      {
+        "wikidata": "Q2323378",
+        "field": "tmdb",
+        "values": [
+          "movie/47963",
+          "tv/46197"
+        ]
+      },
+      {
+        "wikidata": "Q2332537",
+        "field": "tmdb",
+        "values": [
+          "movie/20894",
+          "tv/5904"
+        ]
+      },
+      {
+        "wikidata": "Q2343588",
+        "field": "tmdb",
+        "values": [
+          "movie/14297",
+          "tv/13601"
+        ]
+      },
+      {
+        "wikidata": "Q2359642",
+        "field": "tmdb",
+        "values": [
+          "movie/79585",
+          "tv/65484"
+        ]
+      },
+      {
+        "wikidata": "Q2370768",
+        "field": "tmdb",
+        "values": [
+          "movie/67467",
+          "tv/75182"
+        ]
+      },
+      {
+        "wikidata": "Q2371624",
+        "field": "tmdb",
+        "values": [
+          "movie/201453",
+          "tv/38160"
+        ]
+      },
+      {
+        "wikidata": "Q2415019",
+        "field": "tmdb",
+        "values": [
+          "movie/971707",
+          "tv/8971"
+        ]
+      },
+      {
+        "wikidata": "Q2420364",
+        "field": "tmdb",
+        "values": [
+          "movie/16355",
+          "tv/78422"
+        ]
+      },
+      {
+        "wikidata": "Q2440749",
+        "field": "imdb",
+        "values": [
+          "tt0179584",
+          "tt0465834"
+        ]
+      },
+      {
+        "wikidata": "Q2447613",
+        "field": "tmdb",
+        "values": [
+          "movie/1758672",
+          "tv/7171"
+        ]
+      },
+      {
+        "wikidata": "Q2450626",
+        "field": "tmdb",
+        "values": [
+          "movie/940733",
+          "tv/72644"
+        ]
+      },
+      {
+        "wikidata": "Q2465516",
+        "field": "tmdb",
+        "values": [
+          "movie/24506",
+          "tv/13320"
+        ]
+      },
+      {
+        "wikidata": "Q2529345",
+        "field": "imdb",
+        "values": [
+          "tt0022756",
+          "tt0079020"
+        ]
+      },
+      {
+        "wikidata": "Q2529345",
+        "field": "tmdb",
+        "values": [
+          "movie/63107",
+          "movie/616038"
+        ]
+      },
+      {
+        "wikidata": "Q2539491",
+        "field": "tmdb",
+        "values": [
+          "movie/151912",
+          "tv/7466"
+        ]
+      },
+      {
+        "wikidata": "Q2584022",
+        "field": "tmdb",
+        "values": [
+          "movie/189412",
+          "tv/16464"
+        ]
+      },
+      {
+        "wikidata": "Q2615948",
+        "field": "tmdb",
+        "values": [
+          "movie/62855",
+          "tv/19743"
+        ]
+      },
+      {
+        "wikidata": "Q2646650",
+        "field": "tmdb",
+        "values": [
+          "movie/193261",
+          "tv/73477"
+        ]
+      },
+      {
+        "wikidata": "Q2647260",
+        "field": "tmdb",
+        "values": [
+          "movie/84774",
+          "tv/279699"
+        ]
+      },
+      {
+        "wikidata": "Q2651372",
+        "field": "tmdb",
+        "values": [
+          "movie/262794",
+          "tv/262794"
+        ]
+      },
+      {
+        "wikidata": "Q2664755",
+        "field": "tmdb",
+        "values": [
+          "movie/289231",
+          "tv/326703"
+        ]
+      },
+      {
+        "wikidata": "Q2706986",
+        "field": "tmdb",
+        "values": [
+          "movie/86635",
+          "tv/43715"
+        ]
+      },
+      {
+        "wikidata": "Q2714976",
+        "field": "tmdb",
+        "values": [
+          "movie/59219",
+          "tv/77971"
+        ]
+      },
+      {
+        "wikidata": "Q2719896",
+        "field": "tmdb",
+        "values": [
+          "movie/281725",
+          "tv/326512"
+        ]
+      },
+      {
+        "wikidata": "Q2734205",
+        "field": "tmdb",
+        "values": [
+          "movie/462950",
+          "tv/96615"
+        ]
+      },
+      {
+        "wikidata": "Q2736887",
+        "field": "tmdb",
+        "values": [
+          "movie/33126",
+          "tv/67866"
+        ]
+      },
+      {
+        "wikidata": "Q2817195",
+        "field": "tmdb",
+        "values": [
+          "movie/242523",
+          "tv/225690"
+        ]
+      },
+      {
+        "wikidata": "Q2850168",
+        "field": "tmdb",
+        "values": [
+          "movie/50448",
+          "tv/17687"
+        ]
+      },
+      {
+        "wikidata": "Q2883745",
+        "field": "tmdb",
+        "values": [
+          "movie/213386",
+          "tv/60870"
+        ]
+      },
+      {
+        "wikidata": "Q2891056",
+        "field": "tmdb",
+        "values": [
+          "movie/127918",
+          "tv/87681"
+        ]
+      },
+      {
+        "wikidata": "Q2907014",
+        "field": "tmdb",
+        "values": [
+          "movie/83485",
+          "tv/48647"
+        ]
+      },
+      {
+        "wikidata": "Q2912194",
+        "field": "tmdb",
+        "values": [
+          "movie/30904",
+          "tv/47282"
+        ]
+      },
+      {
+        "wikidata": "Q2917578",
+        "field": "tmdb",
+        "values": [
+          "movie/150523",
+          "tv/12606"
+        ]
+      },
+      {
+        "wikidata": "Q2930414",
+        "field": "imdb",
+        "values": [
+          "tt0023862",
+          "tt0145767"
+        ]
+      },
+      {
+        "wikidata": "Q2930414",
+        "field": "tmdb",
+        "values": [
+          "movie/288489",
+          "movie/540301"
+        ]
+      },
+      {
+        "wikidata": "Q2934095",
+        "field": "tmdb",
+        "values": [
+          "movie/103638",
+          "tv/303717"
+        ]
+      },
+      {
+        "wikidata": "Q2975460",
+        "field": "tmdb",
+        "values": [
+          "movie/39517",
+          "tv/13306"
+        ]
+      },
+      {
+        "wikidata": "Q2984702",
+        "field": "tmdb",
+        "values": [
+          "movie/43679",
+          "tv/49183"
+        ]
+      },
+      {
+        "wikidata": "Q2986126",
+        "field": "tmdb",
+        "values": [
+          "movie/129666",
+          "tv/244998"
+        ]
+      },
+      {
+        "wikidata": "Q3015151",
+        "field": "tmdb",
+        "values": [
+          "movie/33821",
+          "tv/86724"
+        ]
+      },
+      {
+        "wikidata": "Q3020235",
+        "field": "tmdb",
+        "values": [
+          "movie/61760",
+          "tv/123511"
+        ]
+      },
+      {
+        "wikidata": "Q3038807",
+        "field": "tmdb",
+        "values": [
+          "movie/27243",
+          "tv/5182"
+        ]
+      },
+      {
+        "wikidata": "Q3048730",
+        "field": "tmdb",
+        "values": [
+          "movie/266318",
+          "tv/12209"
+        ]
+      },
+      {
+        "wikidata": "Q3072841",
+        "field": "tmdb",
+        "values": [
+          "movie/50337",
+          "tv/37530"
+        ]
+      },
+      {
+        "wikidata": "Q3105305",
+        "field": "tmdb",
+        "values": [
+          "movie/819662",
+          "tv/9533"
+        ]
+      },
+      {
+        "wikidata": "Q3156636",
+        "field": "imdb",
+        "values": [
+          "tt0026516",
+          "tt0170068"
+        ]
+      },
+      {
+        "wikidata": "Q3156636",
+        "field": "tmdb",
+        "values": [
+          "movie/301400",
+          "movie/393579"
+        ]
+      },
+      {
+        "wikidata": "Q3177304",
+        "field": "tmdb",
+        "values": [
+          "movie/6032",
+          "tv/48510"
+        ]
+      },
+      {
+        "wikidata": "Q3205303",
+        "field": "tmdb",
+        "values": [
+          "movie/210690",
+          "tv/337549"
+        ]
+      },
+      {
+        "wikidata": "Q3207697",
+        "field": "imdb",
+        "values": [
+          "tt0032350",
+          "tt0446094"
+        ]
+      },
+      {
+        "wikidata": "Q3210659",
+        "field": "tmdb",
+        "values": [
+          "movie/421233",
+          "tv/77481"
+        ]
+      },
+      {
+        "wikidata": "Q3211953",
+        "field": "tmdb",
+        "values": [
+          "movie/94895",
+          "tv/234471"
+        ]
+      },
+      {
+        "wikidata": "Q3212214",
+        "field": "tmdb",
+        "values": [
+          "movie/1662124",
+          "tv/73647"
+        ]
+      },
+      {
+        "wikidata": "Q3221756",
+        "field": "tmdb",
+        "values": [
+          "movie/204169",
+          "tv/48546"
+        ]
+      },
+      {
+        "wikidata": "Q3221759",
+        "field": "imdb",
+        "values": [
+          "tt0130240",
+          "tt0140915"
+        ]
+      },
+      {
+        "wikidata": "Q3221759",
+        "field": "tmdb",
+        "values": [
+          "movie/441691",
+          "movie/478926"
+        ]
+      },
+      {
+        "wikidata": "Q3226682",
+        "field": "tmdb",
+        "values": [
+          "movie/58090",
+          "tv/233188"
+        ]
+      },
+      {
+        "wikidata": "Q3236066",
+        "field": "imdb",
+        "values": [
+          "tt0055590",
+          "tt0238557"
+        ]
+      },
+      {
+        "wikidata": "Q3241550",
+        "field": "tmdb",
+        "values": [
+          "movie/1689863",
+          "tv/30301"
+        ]
+      },
+      {
+        "wikidata": "Q3342396",
+        "field": "tmdb",
+        "values": [
+          "movie/267411",
+          "movie/349651"
+        ]
+      },
+      {
+        "wikidata": "Q3351804",
+        "field": "tmdb",
+        "values": [
+          "movie/5413",
+          "tv/48761"
+        ]
+      },
+      {
+        "wikidata": "Q3422301",
+        "field": "tmdb",
+        "values": [
+          "movie/40746",
+          "tv/45616"
+        ]
+      },
+      {
+        "wikidata": "Q3500392",
+        "field": "tmdb",
+        "values": [
+          "movie/38329",
+          "tv/65518"
+        ]
+      },
+      {
+        "wikidata": "Q3545582",
+        "field": "tmdb",
+        "values": [
+          "movie/61572",
+          "tv/217684"
+        ]
+      },
+      {
+        "wikidata": "Q3548707",
+        "field": "imdb",
+        "values": [
+          "tt0023211",
+          "tt0183939"
+        ]
+      },
+      {
+        "wikidata": "Q3548707",
+        "field": "tmdb",
+        "values": [
+          "movie/281353",
+          "movie/540328"
+        ]
+      },
+      {
+        "wikidata": "Q3727486",
+        "field": "tmdb",
+        "values": [
+          "movie/47145",
+          "tv/44672"
+        ]
+      },
+      {
+        "wikidata": "Q3752487",
+        "field": "filmweb",
+        "values": [
+          "90588",
+          "115866"
+        ]
+      },
+      {
+        "wikidata": "Q3752487",
+        "field": "tmdb",
+        "values": [
+          "movie/426585",
+          "movie/426713"
+        ]
+      },
+      {
+        "wikidata": "Q3790608",
+        "field": "imdb",
+        "values": [
+          "tt0021397",
+          "tt0171178"
+        ]
+      },
+      {
+        "wikidata": "Q3790608",
+        "field": "tmdb",
+        "values": [
+          "movie/348293",
+          "movie/556737"
+        ]
+      },
+      {
+        "wikidata": "Q3823004",
+        "field": "imdb",
+        "values": [
+          "tt0025470",
+          "tt0201755"
+        ]
+      },
+      {
+        "wikidata": "Q3991955",
+        "field": "tmdb",
+        "values": [
+          "movie/89473",
+          "tv/3517"
+        ]
+      },
+      {
+        "wikidata": "Q4003724",
+        "field": "tmdb",
+        "values": [
+          "movie/207454",
+          "tv/115294"
+        ]
+      },
+      {
+        "wikidata": "Q4058098",
+        "field": "tmdb",
+        "values": [
+          "movie/94052",
+          "tv/111364"
+        ]
+      },
+      {
+        "wikidata": "Q4066525",
+        "field": "tmdb",
+        "values": [
+          "movie/208817",
+          "tv/63943"
+        ]
+      },
+      {
+        "wikidata": "Q4081124",
+        "field": "tmdb",
+        "values": [
+          "movie/89674",
+          "tv/279685"
+        ]
+      },
+      {
+        "wikidata": "Q4091855",
+        "field": "tmdb",
+        "values": [
+          "movie/75262",
+          "tv/85252"
+        ]
+      },
+      {
+        "wikidata": "Q4096230",
+        "field": "tmdb",
+        "values": [
+          "movie/625485",
+          "tv/275832"
+        ]
+      },
+      {
+        "wikidata": "Q4096981",
+        "field": "tmdb",
+        "values": [
+          "movie/77052",
+          "tv/308436"
+        ]
+      },
+      {
+        "wikidata": "Q4099137",
+        "field": "tmdb",
+        "values": [
+          "movie/109940",
+          "tv/279861"
+        ]
+      },
+      {
+        "wikidata": "Q4103812",
+        "field": "tmdb",
+        "values": [
+          "movie/386039",
+          "tv/100869"
+        ]
+      },
+      {
+        "wikidata": "Q4110251",
+        "field": "tmdb",
+        "values": [
+          "movie/1410281",
+          "tv/83346"
+        ]
+      },
+      {
+        "wikidata": "Q4129461",
+        "field": "imdb",
+        "values": [
+          "tt0072384",
+          "tt0314860"
+        ]
+      },
+      {
+        "wikidata": "Q4142421",
+        "field": "tmdb",
+        "values": [
+          "movie/890016",
+          "tv/318716"
+        ]
+      },
+      {
+        "wikidata": "Q4164290",
+        "field": "tmdb",
+        "values": [
+          "movie/352368",
+          "tv/22636"
+        ]
+      },
+      {
+        "wikidata": "Q4190966",
+        "field": "tmdb",
+        "values": [
+          "movie/191096",
+          "tv/88837"
+        ]
+      },
+      {
+        "wikidata": "Q4205750",
+        "field": "tmdb",
+        "values": [
+          "movie/59475",
+          "tv/279932"
+        ]
+      },
+      {
+        "wikidata": "Q4212947",
+        "field": "tmdb",
+        "values": [
+          "movie/167627",
+          "tv/65577"
+        ]
+      },
+      {
+        "wikidata": "Q4224189",
+        "field": "tmdb",
+        "values": [
+          "movie/42642",
+          "tv/303217"
+        ]
+      },
+      {
+        "wikidata": "Q4232309",
+        "field": "filmweb",
+        "values": [
+          "6849",
+          "308981"
+        ]
+      },
+      {
+        "wikidata": "Q4243403",
+        "field": "tmdb",
+        "values": [
+          "movie/433791",
+          "tv/14302"
+        ]
+      },
+      {
+        "wikidata": "Q4274966",
+        "field": "tmdb",
+        "values": [
+          "movie/106245",
+          "tv/318118"
+        ]
+      },
+      {
+        "wikidata": "Q4305444",
+        "field": "tmdb",
+        "values": [
+          "movie/887855",
+          "tv/318751"
+        ]
+      },
+      {
+        "wikidata": "Q4309114",
+        "field": "tmdb",
+        "values": [
+          "movie/64044",
+          "tv/78316"
+        ]
+      },
+      {
+        "wikidata": "Q4314034",
+        "field": "tmdb",
+        "values": [
+          "movie/239849",
+          "tv/43161"
+        ]
+      },
+      {
+        "wikidata": "Q4335311",
+        "field": "tmdb",
+        "values": [
+          "movie/68195",
+          "tv/277583"
+        ]
+      },
+      {
+        "wikidata": "Q4340307",
+        "field": "tmdb",
+        "values": [
+          "movie/210342",
+          "tv/79949"
+        ]
+      },
+      {
+        "wikidata": "Q4373733",
+        "field": "tmdb",
+        "values": [
+          "movie/77058",
+          "tv/279635"
+        ]
+      },
+      {
+        "wikidata": "Q4381786",
+        "field": "tmdb",
+        "values": [
+          "movie/514919",
+          "tv/63442"
+        ]
+      },
+      {
+        "wikidata": "Q4386089",
+        "field": "tmdb",
+        "values": [
+          "movie/77186",
+          "tv/94614"
+        ]
+      },
+      {
+        "wikidata": "Q4468631",
+        "field": "tmdb",
+        "values": [
+          "movie/1296133",
+          "tv/81237"
+        ]
+      },
+      {
+        "wikidata": "Q4469194",
+        "field": "tmdb",
+        "values": [
+          "movie/324534",
+          "tv/80300"
+        ]
+      },
+      {
+        "wikidata": "Q4469881",
+        "field": "tmdb",
+        "values": [
+          "movie/42652",
+          "tv/332702"
+        ]
+      },
+      {
+        "wikidata": "Q4498432",
+        "field": "filmweb",
+        "values": [
+          "213222",
+          "213223"
+        ]
+      },
+      {
+        "wikidata": "Q4498432",
+        "field": "tmdb",
+        "values": [
+          "movie/543791",
+          "movie/543797"
+        ]
+      },
+      {
+        "wikidata": "Q4507452",
+        "field": "tmdb",
+        "values": [
+          "movie/41977",
+          "tv/279657"
+        ]
+      },
+      {
+        "wikidata": "Q4516425",
+        "field": "tmdb",
+        "values": [
+          "movie/121270",
+          "tv/208176"
+        ]
+      },
+      {
+        "wikidata": "Q4529126",
+        "field": "tmdb",
+        "values": [
+          "movie/1708106",
+          "tv/333388"
+        ]
+      },
+      {
+        "wikidata": "Q4540572",
+        "field": "tmdb",
+        "values": [
+          "movie/630908",
+          "tv/19800"
+        ]
+      },
+      {
+        "wikidata": "Q4690779",
+        "field": "tmdb",
+        "values": [
+          "movie/364642",
+          "tv/20768"
+        ]
+      },
+      {
+        "wikidata": "Q4926835",
+        "field": "tmdb",
+        "values": [
+          "movie/276899",
+          "tv/6157"
+        ]
+      },
+      {
+        "wikidata": "Q5159042",
+        "field": "imdb",
+        "values": [
+          "tt0078990",
+          "tt13423326"
+        ]
+      },
+      {
+        "wikidata": "Q5223092",
+        "field": "tmdb",
+        "values": [
+          "movie/23503",
+          "tv/78525"
+        ]
+      },
+      {
+        "wikidata": "Q5306763",
+        "field": "imdb",
+        "values": [
+          "tt1084952",
+          "tt6401596"
+        ]
+      },
+      {
+        "wikidata": "Q5325345",
+        "field": "tmdb",
+        "values": [
+          "movie/127900",
+          "tv/254105"
+        ]
+      },
+      {
+        "wikidata": "Q5331636",
+        "field": "tmdb",
+        "values": [
+          "movie/35385",
+          "tv/16121"
+        ]
+      },
+      {
+        "wikidata": "Q5420534",
+        "field": "imdb",
+        "values": [
+          "tt0218190",
+          "tt0388402"
+        ]
+      },
+      {
+        "wikidata": "Q5557828",
+        "field": "imdb",
+        "values": [
+          "tt0243364",
+          "tt10580984"
+        ]
+      },
+      {
+        "wikidata": "Q5837184",
+        "field": "tmdb",
+        "values": [
+          "movie/429043",
+          "tv/44593"
+        ]
+      },
+      {
+        "wikidata": "Q5952747",
+        "field": "tmdb",
+        "values": [
+          "movie/169881",
+          "tv/322324"
+        ]
+      },
+      {
+        "wikidata": "Q6346446",
+        "field": "imdb",
+        "values": [
+          "tt1419027",
+          "tt4545490"
+        ]
+      },
+      {
+        "wikidata": "Q6382105",
+        "field": "tmdb",
+        "values": [
+          "movie/79272",
+          "tv/32896"
+        ]
+      },
+      {
+        "wikidata": "Q6444462",
+        "field": "tmdb",
+        "values": [
+          "movie/25423",
+          "tv/299128"
+        ]
+      },
+      {
+        "wikidata": "Q6460777",
+        "field": "tmdb",
+        "values": [
+          "movie/419349",
+          "tv/45601"
+        ]
+      },
+      {
+        "wikidata": "Q6494340",
+        "field": "tmdb",
+        "values": [
+          "movie/23411",
+          "tv/60054"
+        ]
+      },
+      {
+        "wikidata": "Q6495200",
+        "field": "tmdb",
+        "values": [
+          "movie/72575",
+          "tv/124432"
+        ]
+      },
+      {
+        "wikidata": "Q6532938",
+        "field": "imdb",
+        "values": [
+          "tt0857321",
+          "tt6089280"
+        ]
+      },
+      {
+        "wikidata": "Q7302082",
+        "field": "imdb",
+        "values": [
+          "tt0078145",
+          "tt0298124"
+        ]
+      },
+      {
+        "wikidata": "Q7354188",
+        "field": "tmdb",
+        "values": [
+          "movie/173600",
+          "tv/21535"
+        ]
+      },
+      {
+        "wikidata": "Q7507556",
+        "field": "filmweb",
+        "values": [
+          "321891",
+          "336780"
+        ]
+      },
+      {
+        "wikidata": "Q7637440",
+        "field": "tmdb",
+        "values": [
+          "movie/281709",
+          "tv/42121"
+        ]
+      },
+      {
+        "wikidata": "Q7734606",
+        "field": "filmweb",
+        "values": [
+          "498893",
+          "636464"
+        ]
+      },
+      {
+        "wikidata": "Q7764418",
+        "field": "imdb",
+        "values": [
+          "tt0031141",
+          "tt0031926"
+        ]
+      },
+      {
+        "wikidata": "Q7810906",
+        "field": "tmdb",
+        "values": [
+          "movie/189030",
+          "tv/20666"
+        ]
+      },
+      {
+        "wikidata": "Q9274512",
+        "field": "tmdb",
+        "values": [
+          "movie/924830",
+          "tv/113032"
+        ]
+      },
+      {
+        "wikidata": "Q11735723",
+        "field": "tmdb",
+        "values": [
+          "movie/933465",
+          "tv/65129"
+        ]
+      },
+      {
+        "wikidata": "Q11868866",
+        "field": "tmdb",
+        "values": [
+          "movie/99259",
+          "tv/78838"
+        ]
+      },
+      {
+        "wikidata": "Q12050995",
+        "field": "filmweb",
+        "values": [
+          "442791",
+          "649569"
+        ]
+      },
+      {
+        "wikidata": "Q12275606",
+        "field": "tmdb",
+        "values": [
+          "movie/362650",
+          "tv/86996"
+        ]
+      },
+      {
+        "wikidata": "Q12285531",
+        "field": "tmdb",
+        "values": [
+          "movie/407058",
+          "tv/67398"
+        ]
+      },
+      {
+        "wikidata": "Q12309088",
+        "field": "tmdb",
+        "values": [
+          "movie/113603",
+          "tv/233299"
+        ]
+      },
+      {
+        "wikidata": "Q13402105",
+        "field": "imdb",
+        "values": [
+          "tt2692466",
+          "tt4957334"
+        ]
+      },
+      {
+        "wikidata": "Q13607035",
+        "field": "tmdb",
+        "values": [
+          "movie/153443",
+          "tv/318835"
+        ]
+      },
+      {
+        "wikidata": "Q13625367",
+        "field": "tmdb",
+        "values": [
+          "movie/20031",
+          "tv/8762"
+        ]
+      },
+      {
+        "wikidata": "Q15229636",
+        "field": "tmdb",
+        "values": [
+          "movie/265121",
+          "tv/318806"
+        ]
+      },
+      {
+        "wikidata": "Q15808646",
+        "field": "imdb",
+        "values": [
+          "tt0009038",
+          "tt0013652",
+          "tt0129911",
+          "tt0129912"
+        ]
+      },
+      {
+        "wikidata": "Q15853678",
+        "field": "tmdb",
+        "values": [
+          "movie/268703",
+          "tv/318825"
+        ]
+      },
+      {
+        "wikidata": "Q16702764",
+        "field": "tmdb",
+        "values": [
+          "movie/50032",
+          "tv/254195"
+        ]
+      },
+      {
+        "wikidata": "Q16855919",
+        "field": "imdb",
+        "values": [
+          "tt0023365",
+          "tt0130203"
+        ]
+      },
+      {
+        "wikidata": "Q16855919",
+        "field": "tmdb",
+        "values": [
+          "movie/281302",
+          "movie/558214"
+        ]
+      },
+      {
+        "wikidata": "Q16903810",
+        "field": "filmweb",
+        "values": [
+          "141257",
+          "455027"
+        ]
+      },
+      {
+        "wikidata": "Q17031465",
+        "field": "imdb",
+        "values": [
+          "tt0062667",
+          "tt0067179"
+        ]
+      },
+      {
+        "wikidata": "Q18415059",
+        "field": "tmdb",
+        "values": [
+          "movie/246790",
+          "tv/91395"
+        ]
+      },
+      {
+        "wikidata": "Q20649655",
+        "field": "filmweb",
+        "values": [
+          "106992",
+          "243821"
+        ]
+      },
+      {
+        "wikidata": "Q20649655",
+        "field": "imdb",
+        "values": [
+          "tt0020854",
+          "tt0169862"
+        ]
+      },
+      {
+        "wikidata": "Q20729619",
+        "field": "tmdb",
+        "values": [
+          "movie/163705",
+          "tv/85399"
+        ]
+      },
+      {
+        "wikidata": "Q20967100",
+        "field": "tmdb",
+        "values": [
+          "movie/1556189",
+          "tv/48872"
+        ]
+      },
+      {
+        "wikidata": "Q21203784",
+        "field": "imdb",
+        "values": [
+          "tt1961442",
+          "tt2918594"
+        ]
+      },
+      {
+        "wikidata": "Q22328453",
+        "field": "tmdb",
+        "values": [
+          "movie/1794048",
+          "tv/74271"
+        ]
+      },
+      {
+        "wikidata": "Q23451897",
+        "field": "imdb",
+        "values": [
+          "tt0285999",
+          "tt0425226"
+        ]
+      },
+      {
+        "wikidata": "Q23899821",
+        "field": "imdb",
+        "values": [
+          "tt2731546",
+          "tt5277156"
+        ]
+      },
+      {
+        "wikidata": "Q26861567",
+        "field": "imdb",
+        "values": [
+          "tt4613254",
+          "tt5453118"
+        ]
+      },
+      {
+        "wikidata": "Q28045036",
+        "field": "imdb",
+        "values": [
+          "tt0334647",
+          "tt0475954"
+        ]
+      },
+      {
+        "wikidata": "Q28860553",
+        "field": "imdb",
+        "values": [
+          "tt0161988",
+          "tt0220954"
+        ]
+      },
+      {
+        "wikidata": "Q29080732",
+        "field": "tmdb",
+        "values": [
+          "movie/449758",
+          "tv/70508"
+        ]
+      },
+      {
+        "wikidata": "Q30731142",
+        "field": "imdb",
+        "values": [
+          "tt0027947",
+          "tt0137095"
+        ]
+      },
+      {
+        "wikidata": "Q30731142",
+        "field": "tmdb",
+        "values": [
+          "movie/497136",
+          "movie/932745"
+        ]
+      },
+      {
+        "wikidata": "Q33527711",
+        "field": "imdb",
+        "values": [
+          "tt0427026",
+          "tt0497181"
+        ]
+      },
+      {
+        "wikidata": "Q33532539",
+        "field": "imdb",
+        "values": [
+          "tt1224437",
+          "tt1272493"
+        ]
+      },
+      {
+        "wikidata": "Q47657591",
+        "field": "tmdb",
+        "values": [
+          "movie/529400",
+          "tv/57810"
+        ]
+      },
+      {
+        "wikidata": "Q48231526",
+        "field": "imdb",
+        "values": [
+          "tt1604079",
+          "tt6974254"
+        ]
+      },
+      {
+        "wikidata": "Q51455059",
+        "field": "tmdb",
+        "values": [
+          "movie/285242",
+          "tv/45239"
+        ]
+      },
+      {
+        "wikidata": "Q52162088",
+        "field": "tmdb",
+        "values": [
+          "movie/329395",
+          "tv/77794"
+        ]
+      },
+      {
+        "wikidata": "Q56338434",
+        "field": "tmdb",
+        "values": [
+          "movie/284186",
+          "tv/215453"
+        ]
+      },
+      {
+        "wikidata": "Q57833032",
+        "field": "imdb",
+        "values": [
+          "tt6333090",
+          "tt6508486"
+        ]
+      },
+      {
+        "wikidata": "Q59503171",
+        "field": "tmdb",
+        "values": [
+          "movie/535358",
+          "tv/121973"
+        ]
+      },
+      {
+        "wikidata": "Q60851033",
+        "field": "tmdb",
+        "values": [
+          "movie/1699552",
+          "tv/322810"
+        ]
+      },
+      {
+        "wikidata": "Q64513788",
+        "field": "tmdb",
+        "values": [
+          "movie/80253",
+          "tv/60523"
+        ]
+      },
+      {
+        "wikidata": "Q65285210",
+        "field": "imdb",
+        "values": [
+          "tt4736550",
+          "tt9358204"
+        ]
+      },
+      {
+        "wikidata": "Q85326649",
+        "field": "imdb",
+        "values": [
+          "tt0064705",
+          "tt0561141"
+        ]
+      },
+      {
+        "wikidata": "Q101094672",
+        "field": "tmdb",
+        "values": [
+          "movie/1114792",
+          "tv/34105"
+        ]
+      },
+      {
+        "wikidata": "Q105093783",
+        "field": "tmdb",
+        "values": [
+          "movie/1690720",
+          "tv/257213"
+        ]
+      },
+      {
+        "wikidata": "Q113500155",
+        "field": "tmdb",
+        "values": [
+          "movie/413659",
+          "tv/223246"
+        ]
+      },
+      {
+        "wikidata": "Q123260698",
+        "field": "imdb",
+        "values": [
+          "tt0101503",
+          "tt2234920"
+        ]
+      }
+    ],
+    "sharedValues": [
+      {
+        "field": "filmweb",
+        "value": "547",
+        "wikidata": [
+          "Q181803",
+          "Q1617432"
+        ]
+      },
+      {
+        "field": "filmweb",
+        "value": "101269",
+        "wikidata": [
+          "Q122853357",
+          "Q122853376"
+        ]
+      },
+      {
+        "field": "filmweb",
+        "value": "128399",
+        "wikidata": [
+          "Q1215918",
+          "Q141130367"
+        ]
+      },
+      {
+        "field": "filmweb",
+        "value": "654411",
+        "wikidata": [
+          "Q11788501",
+          "Q18432551"
+        ]
+      },
+      {
+        "field": "imdb",
+        "value": "tt0076922",
+        "wikidata": [
+          "Q9176516",
+          "Q9372890"
+        ]
+      },
+      {
+        "field": "imdb",
+        "value": "tt0086152",
+        "wikidata": [
+          "Q11829971",
+          "Q11829972"
+        ]
+      },
+      {
+        "field": "imdb",
+        "value": "tt1740717",
+        "wikidata": [
+          "Q1125350",
+          "Q16522839"
+        ]
+      },
+      {
+        "field": "tmdb",
+        "value": "movie/66560",
+        "wikidata": [
+          "Q2524411",
+          "Q8870066"
+        ]
+      },
+      {
+        "field": "tmdb",
+        "value": "movie/341567",
+        "wikidata": [
+          "Q4660983",
+          "Q12270983"
+        ]
+      }
+    ],
+    "invalidValues": [
+      {
+        "wikidata": "Q175038",
+        "property": "P5032",
+        "value": "12.malp"
+      },
+      {
+        "wikidata": "Q2940008",
+        "property": "P345",
+        "value": "nm0375971"
+      },
+      {
+        "wikidata": "Q4420064",
+        "property": "P345",
+        "value": "nm0371770"
+      },
+      {
+        "wikidata": "Q6370394",
+        "property": "P345",
+        "value": "nm1483668"
+      },
+      {
+        "wikidata": "Q16120007",
+        "property": "P5032",
+        "value": "Samara-1956-352901"
+      },
+      {
+        "wikidata": "Q64506319",
+        "property": "P345",
+        "value": "nm5092703"
+      },
+      {
+        "wikidata": "Q64550148",
+        "property": "P345",
+        "value": "nm5398351"
+      },
+      {
+        "wikidata": "Q90019760",
+        "property": "P345",
+        "value": "nm0502173"
+      },
+      {
+        "wikidata": "Q113570329",
+        "property": "P5032",
+        "value": "http://www.wikidata.org/.well-known/genid/d8179d7ce204474676426404ac596879"
+      },
+      {
+        "wikidata": "Q117835288",
+        "property": "P345",
+        "value": "nm3166680"
+      },
+      {
+        "wikidata": "Q130572952",
+        "property": "P345",
+        "value": "nm3114534"
+      },
+      {
+        "wikidata": "Q138380912",
+        "property": "P5032",
+        "value": "La+rente+viagère+de+Monsieur+Trompe+la+Mort-1909-735425"
+      }
+    ]
+  }
+}

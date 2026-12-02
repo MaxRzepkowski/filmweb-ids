@@ -1,0 +1,2 @@
+# Recorded WDQS responses keep their CRLF line endings, byte for byte.
+tests/fixtures/** -text

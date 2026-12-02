@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MaxRzepkowski/filmweb-ids/main/v1/filmweb.schema.json",
+  "title": "Filmweb ID map, schema version 1",
+  "description": "Title records linking Filmweb, Wikidata, IMDb and TMDB IDs, built from Wikidata. Every record has every field; each ID value appears in at most one record. Fields may be added within schema version 1; consumers should ignore fields they do not know.",
+  "type": "object",
+  "required": ["schemaVersion", "source", "license", "titles"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "source": {"const": "Wikidata"},
+    "license": {"const": "CC0-1.0"},
+    "titles": {
+      "description": "One record per title, in ascending order of the Filmweb ID.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/title"}
+    }
+  },
+  "$defs": {
+    "title": {
+      "type": "object",
+      "required": ["wikidata", "filmweb", "imdb", "tmdb"],
+      "properties": {
+        "wikidata": {
+          "description": "Wikidata item ID.",
+          "type": "string",
+          "pattern": "^Q[1-9][0-9]*$"
+        },
+        "filmweb": {
+          "description": "Filmweb film or series ID (P5032), the number at the end of a Filmweb title URL.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "imdb": {
+          "description": "IMDb title ID (P345), or null when Wikidata has none or more than one.",
+          "type": ["string", "null"],
+          "pattern": "^tt[0-9]{7,}$"
+        },
+        "tmdb": {
+          "description": "TMDB ID: a movie (P4947) or a TV series (P4983), or null when Wikidata has none or more than one, a movie and a series together included.",
+          "type": ["object", "null"],
+          "required": ["type", "id"],
+          "properties": {
+            "type": {
+              "description": "Matches the TMDB URL path: /movie/{id} or /tv/{id}.",
+              "enum": ["movie", "tv"]
+            },
+            "id": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    }
+  }
+}

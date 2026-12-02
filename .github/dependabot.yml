@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Pinned action SHAs never move on their own; without updates the workflows eventually run on
+  # a retired runtime and stop.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

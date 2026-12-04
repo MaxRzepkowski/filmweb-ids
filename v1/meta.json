@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T23:54:26Z",
+  "generatedAt": "2026-12-04T04:20:47Z",
   "source": {
     "name": "Wikidata",
     "endpoint": "https://query.wikidata.org/sparql",
     "query": "SELECT ?item ?fw ?tm ?tv ?imdb ?several WHERE {\n  ?item wdt:P5032 ?fw .\n  OPTIONAL { ?item wdt:P4947 ?tm }\n  OPTIONAL { ?item wdt:P4983 ?tv }\n  OPTIONAL { ?item wdt:P345 ?imdb }\n  OPTIONAL { ?item wdt:P31 ?several . VALUES ?several { wd:Q127402430 wd:Q14946528 wd:Q24856 } }\n}\n"
   },
   "counts": {
-    "titles": 60365,
-    "withTmdb": 57386,
-    "withTmdbMovie": 55287,
-    "withTmdbTv": 2099,
-    "withImdbOnly": 2550,
-    "withoutTmdbOrImdb": 429
+    "titles": 60716,
+    "withTmdb": 57899,
+    "withTmdbMovie": 55667,
+    "withTmdbTv": 2232,
+    "withImdbOnly": 2595,
+    "withoutTmdbOrImdb": 222
   },
   "issues": {
     "multipleValues": [
@@ -32,6 +32,14 @@
         "wikidata": [
           "Q122853357",
           "Q122853376"
+        ]
+      },
+      {
+        "field": "tmdb",
+        "value": "movie/66560",
+        "wikidata": [
+          "Q2524411",
+          "Q8870066"
         ]
       }
     ],
@@ -484,6 +492,22 @@
         ]
       },
       {
+        "wikidata": "Q324817",
+        "field": "tmdb",
+        "values": [
+          "movie/194139",
+          "tv/54556"
+        ]
+      },
+      {
+        "wikidata": "Q381992",
+        "field": "tmdb",
+        "values": [
+          "movie/1836317",
+          "tv/78946"
+        ]
+      },
+      {
         "wikidata": "Q388093",
         "field": "tmdb",
         "values": [
@@ -505,6 +529,14 @@
         "values": [
           "movie/1507941",
           "tv/119184"
+        ]
+      },
+      {
+        "wikidata": "Q467155",
+        "field": "tmdb",
+        "values": [
+          "movie/1800992",
+          "tv/89846"
         ]
       },
       {
@@ -657,6 +689,14 @@
         "values": [
           "movie/294148",
           "tv/43793"
+        ]
+      },
+      {
+        "wikidata": "Q810855",
+        "field": "tmdb",
+        "values": [
+          "movie/93560",
+          "tv/339975"
         ]
       },
       {
@@ -996,6 +1036,14 @@
         ]
       },
       {
+        "wikidata": "Q1644080",
+        "field": "tmdb",
+        "values": [
+          "movie/265390",
+          "tv/82105"
+        ]
+      },
+      {
         "wikidata": "Q1651116",
         "field": "tmdb",
         "values": [
@@ -1113,6 +1161,14 @@
         "values": [
           "movie/290870",
           "tv/105264"
+        ]
+      },
+      {
+        "wikidata": "Q1958080",
+        "field": "tmdb",
+        "values": [
+          "movie/988842",
+          "tv/71374"
         ]
       },
       {
@@ -1292,14 +1348,6 @@
         ]
       },
       {
-        "wikidata": "Q2714976",
-        "field": "tmdb",
-        "values": [
-          "movie/59219",
-          "tv/77971"
-        ]
-      },
-      {
         "wikidata": "Q2719896",
         "field": "tmdb",
         "values": [
@@ -1321,6 +1369,14 @@
         "values": [
           "movie/33126",
           "tv/67866"
+        ]
+      },
+      {
+        "wikidata": "Q2817195",
+        "field": "tmdb",
+        "values": [
+          "movie/242523",
+          "tv/139670"
         ]
       },
       {
@@ -1545,6 +1601,14 @@
         "values": [
           "movie/89473",
           "tv/3517"
+        ]
+      },
+      {
+        "wikidata": "Q4003724",
+        "field": "tmdb",
+        "values": [
+          "movie/207454",
+          "tv/115294"
         ]
       },
       {

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T12:00:39Z",
+  "generatedAt": "2026-12-06T11:58:30Z",
   "source": {
     "name": "Wikidata",
     "endpoint": "https://query.wikidata.org/sparql",
     "query": "SELECT ?item ?fw ?tm ?tv ?imdb ?several WHERE {\n  ?item wdt:P5032 ?fw .\n  OPTIONAL { ?item wdt:P4947 ?tm }\n  OPTIONAL { ?item wdt:P4983 ?tv }\n  OPTIONAL { ?item wdt:P345 ?imdb }\n  OPTIONAL { ?item wdt:P31 ?several . VALUES ?several { wd:Q127402430 wd:Q14946528 wd:Q24856 } }\n}\n"
   },
   "counts": {
-    "titles": 70610,
-    "withTmdb": 67362,
-    "withTmdbMovie": 61463,
-    "withTmdbTv": 5899,
-    "withImdbOnly": 2760,
-    "withoutTmdbOrImdb": 488
+    "titles": 70813,
+    "withTmdb": 67552,
+    "withTmdbMovie": 61612,
+    "withTmdbTv": 5940,
+    "withImdbOnly": 2765,
+    "withoutTmdbOrImdb": 496
   },
   "issues": {
     "multipleValues": [
@@ -118,6 +118,14 @@
         "values": [
           "movie/152216",
           "movie/263856"
+        ]
+      },
+      {
+        "wikidata": "Q13224629",
+        "field": "tmdb",
+        "values": [
+          "tv/12803",
+          "tv/13781"
         ]
       },
       {
@@ -2002,6 +2010,14 @@
         ]
       },
       {
+        "wikidata": "Q3283238",
+        "field": "tmdb",
+        "values": [
+          "movie/122977",
+          "tv/326510"
+        ]
+      },
+      {
         "wikidata": "Q3351804",
         "field": "tmdb",
         "values": [
@@ -2095,6 +2111,22 @@
         "values": [
           "movie/250061",
           "tv/96464"
+        ]
+      },
+      {
+        "wikidata": "Q3910119",
+        "field": "tmdb",
+        "values": [
+          "movie/121576",
+          "tv/287288"
+        ]
+      },
+      {
+        "wikidata": "Q3947802",
+        "field": "tmdb",
+        "values": [
+          "movie/112202",
+          "tv/79011"
         ]
       },
       {

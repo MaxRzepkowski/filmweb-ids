@@ -40,10 +40,6 @@ Query Service can take a while to see a fresh edit.
 - [movie/66560](https://www.themoviedb.org/movie/66560): [Q2524411](https://www.wikidata.org/wiki/Q2524411), [Q8870066](https://www.wikidata.org/wiki/Q8870066)
 - [tv/19836](https://www.themoviedb.org/tv/19836): [Q1143644](https://www.wikidata.org/wiki/Q1143644), [Q2428001](https://www.wikidata.org/wiki/Q2428001)
 
-## Values in a wrong format, ignored (1)
-
-- [Q858860](https://www.wikidata.org/wiki/Q858860) P5032: `0`
-
 ## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (283)
 
 TMDB often lists a TV film both as a movie and as a miniseries, and then both IDs are

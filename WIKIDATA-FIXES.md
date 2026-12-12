@@ -4,9 +4,8 @@ Wikidata items the Filmweb ID map cannot use as they are. Fix them in Wikidata, 
 in this repository; the map and this list follow with the next daily run. The Wikidata
 Query Service can take a while to see a fresh edit.
 
-## Several IMDb IDs on one item (P345), `imdb` is null (7)
+## Several IMDb IDs on one item (P345), `imdb` is null (6)
 
-- [Q461288](https://www.wikidata.org/wiki/Q461288): [tt0074053](https://www.imdb.com/title/tt0074053/), [tt21153032](https://www.imdb.com/title/tt21153032/)
 - [Q477916](https://www.wikidata.org/wiki/Q477916): [tt0121220](https://www.imdb.com/title/tt0121220/), [tt0214341](https://www.imdb.com/title/tt0214341/)
 - [Q704353](https://www.wikidata.org/wiki/Q704353): [tt0103369](https://www.imdb.com/title/tt0103369/), [tt0114327](https://www.imdb.com/title/tt0114327/)
 - [Q1081942](https://www.wikidata.org/wiki/Q1081942): [tt0085079](https://www.imdb.com/title/tt0085079/), [tt0423723](https://www.imdb.com/title/tt0423723/)
@@ -39,7 +38,7 @@ Query Service can take a while to see a fresh edit.
 - [movie/66560](https://www.themoviedb.org/movie/66560): [Q2524411](https://www.wikidata.org/wiki/Q2524411), [Q8870066](https://www.wikidata.org/wiki/Q8870066)
 - [tv/19836](https://www.themoviedb.org/tv/19836): [Q1143644](https://www.wikidata.org/wiki/Q1143644), [Q2428001](https://www.wikidata.org/wiki/Q2428001)
 
-## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (282)
+## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (281)
 
 TMDB often lists a TV film both as a movie and as a miniseries, and then both IDs are
 right. A wrong ID added to the item looks the same, so each one is worth one check.
@@ -241,7 +240,6 @@ right. A wrong ID added to the item looks the same, so each one is worth one che
 - [Q3910119](https://www.wikidata.org/wiki/Q3910119): [movie/121576](https://www.themoviedb.org/movie/121576), [tv/287288](https://www.themoviedb.org/tv/287288)
 - [Q3947802](https://www.wikidata.org/wiki/Q3947802): [movie/112202](https://www.themoviedb.org/movie/112202), [tv/79011](https://www.themoviedb.org/tv/79011)
 - [Q3991955](https://www.wikidata.org/wiki/Q3991955): [movie/89473](https://www.themoviedb.org/movie/89473), [tv/3517](https://www.themoviedb.org/tv/3517)
-- [Q4003724](https://www.wikidata.org/wiki/Q4003724): [movie/207454](https://www.themoviedb.org/movie/207454), [tv/115294](https://www.themoviedb.org/tv/115294)
 - [Q4058098](https://www.wikidata.org/wiki/Q4058098): [movie/94052](https://www.themoviedb.org/movie/94052), [tv/111364](https://www.themoviedb.org/tv/111364)
 - [Q4081124](https://www.wikidata.org/wiki/Q4081124): [movie/89674](https://www.themoviedb.org/movie/89674), [tv/279685](https://www.themoviedb.org/tv/279685)
 - [Q4091855](https://www.wikidata.org/wiki/Q4091855): [movie/75262](https://www.themoviedb.org/movie/75262), [tv/85252](https://www.themoviedb.org/tv/85252)

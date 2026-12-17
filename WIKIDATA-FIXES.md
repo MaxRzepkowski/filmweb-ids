@@ -38,7 +38,7 @@ Query Service can take a while to see a fresh edit.
 - [movie/66560](https://www.themoviedb.org/movie/66560): [Q2524411](https://www.wikidata.org/wiki/Q2524411), [Q8870066](https://www.wikidata.org/wiki/Q8870066)
 - [tv/19836](https://www.themoviedb.org/tv/19836): [Q1143644](https://www.wikidata.org/wiki/Q1143644), [Q2428001](https://www.wikidata.org/wiki/Q2428001)
 
-## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (281)
+## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (282)
 
 TMDB often lists a TV film both as a movie and as a miniseries, and then both IDs are
 right. A wrong ID added to the item looks the same, so each one is worth one check.
@@ -324,6 +324,7 @@ right. A wrong ID added to the item looks the same, so each one is worth one che
 - [Q101094672](https://www.wikidata.org/wiki/Q101094672): [movie/1114792](https://www.themoviedb.org/movie/1114792), [tv/34105](https://www.themoviedb.org/tv/34105)
 - [Q113500155](https://www.wikidata.org/wiki/Q113500155): [movie/413659](https://www.themoviedb.org/movie/413659), [tv/223246](https://www.themoviedb.org/tv/223246)
 - [Q136527460](https://www.wikidata.org/wiki/Q136527460): [movie/43434](https://www.themoviedb.org/movie/43434), [tv/41693](https://www.themoviedb.org/tv/41693)
+- [Q142627859](https://www.wikidata.org/wiki/Q142627859): [movie/23190](https://www.themoviedb.org/movie/23190), [tv/247046](https://www.themoviedb.org/tv/247046)
 
 <details>
 <summary>Items covering several works, not mapped (30)</summary>
@@ -366,7 +367,7 @@ separately, or a film series (Q24856). They are intended, so there is nothing to
 </details>
 
 <details>
-<summary>Titles with neither TMDB nor IMDb (493)</summary>
+<summary>Titles with neither TMDB nor IMDb (492)</summary>
 
 - `3457`: [Q118215290](https://www.wikidata.org/wiki/Q118215290)
 - `3687`: [Q140429456](https://www.wikidata.org/wiki/Q140429456)
@@ -535,7 +536,6 @@ separately, or a film series (Q24856). They are intended, so there is nothing to
 - `230832`: [Q9364492](https://www.wikidata.org/wiki/Q9364492)
 - `231874`: [Q9248335](https://www.wikidata.org/wiki/Q9248335)
 - `244306`: [Q60860408](https://www.wikidata.org/wiki/Q60860408)
-- `245145`: [Q9250332](https://www.wikidata.org/wiki/Q9250332)
 - `246652`: [Q11778301](https://www.wikidata.org/wiki/Q11778301)
 - `256014`: [Q20001589](https://www.wikidata.org/wiki/Q20001589)
 - `257680`: [Q9173962](https://www.wikidata.org/wiki/Q9173962)

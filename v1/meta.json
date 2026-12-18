@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T09:55:10Z",
+  "generatedAt": "2026-12-18T09:39:53Z",
   "source": {
     "name": "Wikidata",
     "endpoint": "https://query.wikidata.org/sparql",
@@ -8,10 +8,10 @@
   },
   "counts": {
     "titles": 70841,
-    "withTmdb": 67593,
-    "withTmdbMovie": 61651,
-    "withTmdbTv": 5942,
-    "withImdbOnly": 2756,
+    "withTmdb": 67595,
+    "withTmdbMovie": 61652,
+    "withTmdbTv": 5943,
+    "withImdbOnly": 2754,
     "withoutTmdbOrImdb": 492
   },
   "issues": {

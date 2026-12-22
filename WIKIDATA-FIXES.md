@@ -38,7 +38,7 @@ Query Service can take a while to see a fresh edit.
 - [movie/66560](https://www.themoviedb.org/movie/66560): [Q2524411](https://www.wikidata.org/wiki/Q2524411), [Q8870066](https://www.wikidata.org/wiki/Q8870066)
 - [tv/19836](https://www.themoviedb.org/tv/19836): [Q1143644](https://www.wikidata.org/wiki/Q1143644), [Q2428001](https://www.wikidata.org/wiki/Q2428001)
 
-## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (283)
+## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (284)
 
 TMDB often lists a TV film both as a movie and as a miniseries, and then both IDs are
 right. A wrong ID added to the item looks the same, so each one is worth one check.
@@ -65,6 +65,7 @@ right. A wrong ID added to the item looks the same, so each one is worth one che
 - [Q467155](https://www.wikidata.org/wiki/Q467155): [movie/1800992](https://www.themoviedb.org/movie/1800992), [tv/89846](https://www.themoviedb.org/tv/89846)
 - [Q476295](https://www.wikidata.org/wiki/Q476295): [movie/2394](https://www.themoviedb.org/movie/2394), [tv/111688](https://www.themoviedb.org/tv/111688)
 - [Q487701](https://www.wikidata.org/wiki/Q487701): [movie/308507](https://www.themoviedb.org/movie/308507), [tv/76297](https://www.themoviedb.org/tv/76297)
+- [Q538952](https://www.wikidata.org/wiki/Q538952): [movie/594130](https://www.themoviedb.org/movie/594130), [tv/16072](https://www.themoviedb.org/tv/16072)
 - [Q547102](https://www.wikidata.org/wiki/Q547102): [movie/50254](https://www.themoviedb.org/movie/50254), [tv/47940](https://www.themoviedb.org/tv/47940)
 - [Q548335](https://www.wikidata.org/wiki/Q548335): [movie/377651](https://www.themoviedb.org/movie/377651), [tv/28624](https://www.themoviedb.org/tv/28624)
 - [Q556119](https://www.wikidata.org/wiki/Q556119): [movie/42853](https://www.themoviedb.org/movie/42853), [tv/19401](https://www.themoviedb.org/tv/19401)
@@ -368,7 +369,7 @@ separately, or a film series (Q24856). They are intended, so there is nothing to
 </details>
 
 <details>
-<summary>Titles with neither TMDB nor IMDb (492)</summary>
+<summary>Titles with neither TMDB nor IMDb (491)</summary>
 
 - `3457`: [Q118215290](https://www.wikidata.org/wiki/Q118215290)
 - `3687`: [Q140429456](https://www.wikidata.org/wiki/Q140429456)
@@ -859,7 +860,6 @@ separately, or a film series (Q24856). They are intended, so there is nothing to
 - `10073587`: [Q137258648](https://www.wikidata.org/wiki/Q137258648)
 - `10074309`: [Q140180529](https://www.wikidata.org/wiki/Q140180529)
 - `10089430`: [Q136180331](https://www.wikidata.org/wiki/Q136180331)
-- `10098719`: [Q142174161](https://www.wikidata.org/wiki/Q142174161)
 - `10106744`: [Q140180535](https://www.wikidata.org/wiki/Q140180535)
 - `10113277`: [Q142267388](https://www.wikidata.org/wiki/Q142267388)
 

@@ -28,9 +28,8 @@ Query Service can take a while to see a fresh edit.
 
 - `101269`: [Q122853357](https://www.wikidata.org/wiki/Q122853357), [Q122853376](https://www.wikidata.org/wiki/Q122853376)
 
-## One IMDb ID on several items (P345), left out of all of them (2)
+## One IMDb ID on several items (P345), left out of all of them (1)
 
-- [tt0106179](https://www.imdb.com/title/tt0106179/): [Q2744](https://www.wikidata.org/wiki/Q2744), [Q19675862](https://www.wikidata.org/wiki/Q19675862)
 - [tt1321865](https://www.imdb.com/title/tt1321865/): [Q671410](https://www.wikidata.org/wiki/Q671410), [Q136527460](https://www.wikidata.org/wiki/Q136527460)
 
 ## One TMDB ID on several items (P4947/P4983), left out of all of them (2)
@@ -372,7 +371,7 @@ separately, or a film series (Q24856). They are intended, so there is nothing to
 </details>
 
 <details>
-<summary>Titles with neither TMDB nor IMDb (491)</summary>
+<summary>Titles with neither TMDB nor IMDb (490)</summary>
 
 - `3457`: [Q118215290](https://www.wikidata.org/wiki/Q118215290)
 - `3687`: [Q140429456](https://www.wikidata.org/wiki/Q140429456)
@@ -615,7 +614,6 @@ separately, or a film series (Q24856). They are intended, so there is nothing to
 - `381343`: [Q1168171](https://www.wikidata.org/wiki/Q1168171)
 - `387836`: [Q11714862](https://www.wikidata.org/wiki/Q11714862)
 - `392184`: [Q16537413](https://www.wikidata.org/wiki/Q16537413)
-- `396353`: [Q11829964](https://www.wikidata.org/wiki/Q11829964)
 - `405291`: [Q9254814](https://www.wikidata.org/wiki/Q9254814)
 - `405875`: [Q9397559](https://www.wikidata.org/wiki/Q9397559)
 - `422698`: [Q104919133](https://www.wikidata.org/wiki/Q104919133)

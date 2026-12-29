@@ -37,7 +37,7 @@ Query Service can take a while to see a fresh edit.
 - [movie/66560](https://www.themoviedb.org/movie/66560): [Q2524411](https://www.wikidata.org/wiki/Q2524411), [Q8870066](https://www.wikidata.org/wiki/Q8870066)
 - [tv/19836](https://www.themoviedb.org/tv/19836): [Q1143644](https://www.wikidata.org/wiki/Q1143644), [Q2428001](https://www.wikidata.org/wiki/Q2428001)
 
-## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (285)
+## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (287)
 
 TMDB often lists a TV film both as a movie and as a miniseries, and then both IDs are
 right. A wrong ID added to the item looks the same, so each one is worth one check.
@@ -83,7 +83,6 @@ right. A wrong ID added to the item looks the same, so each one is worth one che
 - [Q732862](https://www.wikidata.org/wiki/Q732862): [movie/108672](https://www.themoviedb.org/movie/108672), [tv/334443](https://www.themoviedb.org/tv/334443)
 - [Q743288](https://www.wikidata.org/wiki/Q743288): [movie/79510](https://www.themoviedb.org/movie/79510), [tv/340476](https://www.themoviedb.org/tv/340476)
 - [Q772682](https://www.wikidata.org/wiki/Q772682): [movie/81700](https://www.themoviedb.org/movie/81700), [tv/46946](https://www.themoviedb.org/tv/46946)
-- [Q772741](https://www.wikidata.org/wiki/Q772741): [movie/1430807](https://www.themoviedb.org/movie/1430807), [tv/72954](https://www.themoviedb.org/tv/72954)
 - [Q779488](https://www.wikidata.org/wiki/Q779488): [movie/35979](https://www.themoviedb.org/movie/35979), [tv/41961](https://www.themoviedb.org/tv/41961)
 - [Q796830](https://www.wikidata.org/wiki/Q796830): [movie/1638625](https://www.themoviedb.org/movie/1638625), [tv/43065](https://www.themoviedb.org/tv/43065)
 - [Q800014](https://www.wikidata.org/wiki/Q800014): [movie/123115](https://www.themoviedb.org/movie/123115), [tv/82355](https://www.themoviedb.org/tv/82355)
@@ -156,6 +155,7 @@ right. A wrong ID added to the item looks the same, so each one is worth one che
 - [Q1747644](https://www.wikidata.org/wiki/Q1747644): [movie/47277](https://www.themoviedb.org/movie/47277), [tv/196686](https://www.themoviedb.org/tv/196686)
 - [Q1749617](https://www.wikidata.org/wiki/Q1749617): [movie/1888438](https://www.themoviedb.org/movie/1888438), [tv/80596](https://www.themoviedb.org/tv/80596)
 - [Q1750421](https://www.wikidata.org/wiki/Q1750421): [movie/32694](https://www.themoviedb.org/movie/32694), [tv/41917](https://www.themoviedb.org/tv/41917)
+- [Q1759002](https://www.wikidata.org/wiki/Q1759002): [movie/40113](https://www.themoviedb.org/movie/40113), [tv/49646](https://www.themoviedb.org/tv/49646)
 - [Q1759140](https://www.wikidata.org/wiki/Q1759140): [movie/285798](https://www.themoviedb.org/movie/285798), [tv/1386](https://www.themoviedb.org/tv/1386)
 - [Q1764329](https://www.wikidata.org/wiki/Q1764329): [movie/25283](https://www.themoviedb.org/movie/25283), [tv/75477](https://www.themoviedb.org/tv/75477)
 - [Q1767071](https://www.wikidata.org/wiki/Q1767071): [movie/213790](https://www.themoviedb.org/movie/213790), [tv/7198](https://www.themoviedb.org/tv/7198)
@@ -172,8 +172,10 @@ right. A wrong ID added to the item looks the same, so each one is worth one che
 - [Q2174213](https://www.wikidata.org/wiki/Q2174213): [movie/41808](https://www.themoviedb.org/movie/41808), [tv/17224](https://www.themoviedb.org/tv/17224)
 - [Q2193488](https://www.wikidata.org/wiki/Q2193488): [movie/732112](https://www.themoviedb.org/movie/732112), [tv/2032](https://www.themoviedb.org/tv/2032)
 - [Q2203117](https://www.wikidata.org/wiki/Q2203117): [movie/55265](https://www.themoviedb.org/movie/55265), [tv/110471](https://www.themoviedb.org/tv/110471)
+- [Q2247287](https://www.wikidata.org/wiki/Q2247287): [movie/265741](https://www.themoviedb.org/movie/265741), [tv/30990](https://www.themoviedb.org/tv/30990)
 - [Q2251743](https://www.wikidata.org/wiki/Q2251743): [movie/5150](https://www.themoviedb.org/movie/5150), [tv/42073](https://www.themoviedb.org/tv/42073)
 - [Q2254817](https://www.wikidata.org/wiki/Q2254817): [movie/15475](https://www.themoviedb.org/movie/15475), [tv/76486](https://www.themoviedb.org/tv/76486)
+- [Q2299873](https://www.wikidata.org/wiki/Q2299873): [movie/1475813](https://www.themoviedb.org/movie/1475813), [tv/6971](https://www.themoviedb.org/tv/6971)
 - [Q2322509](https://www.wikidata.org/wiki/Q2322509): [movie/40724](https://www.themoviedb.org/movie/40724), [tv/15847](https://www.themoviedb.org/tv/15847)
 - [Q2323378](https://www.wikidata.org/wiki/Q2323378): [movie/47963](https://www.themoviedb.org/movie/47963), [tv/46197](https://www.themoviedb.org/tv/46197)
 - [Q2332537](https://www.wikidata.org/wiki/Q2332537): [movie/20894](https://www.themoviedb.org/movie/20894), [tv/5904](https://www.themoviedb.org/tv/5904)

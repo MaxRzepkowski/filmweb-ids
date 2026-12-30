@@ -37,7 +37,7 @@ Query Service can take a while to see a fresh edit.
 - [movie/66560](https://www.themoviedb.org/movie/66560): [Q2524411](https://www.wikidata.org/wiki/Q2524411), [Q8870066](https://www.wikidata.org/wiki/Q8870066)
 - [tv/19836](https://www.themoviedb.org/tv/19836): [Q1143644](https://www.wikidata.org/wiki/Q1143644), [Q2428001](https://www.wikidata.org/wiki/Q2428001)
 
-## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (287)
+## One TMDB movie ID and one TMDB TV series ID on one item, `tmdb` is null (286)
 
 TMDB often lists a TV film both as a movie and as a miniseries, and then both IDs are
 right. A wrong ID added to the item looks the same, so each one is worth one check.
@@ -162,7 +162,6 @@ right. A wrong ID added to the item looks the same, so each one is worth one che
 - [Q1767760](https://www.wikidata.org/wiki/Q1767760): [movie/3105](https://www.themoviedb.org/movie/3105), [tv/100384](https://www.themoviedb.org/tv/100384)
 - [Q1877223](https://www.wikidata.org/wiki/Q1877223): [movie/14531](https://www.themoviedb.org/movie/14531), [tv/20786](https://www.themoviedb.org/tv/20786)
 - [Q1878704](https://www.wikidata.org/wiki/Q1878704): [movie/276300](https://www.themoviedb.org/movie/276300), [tv/3937](https://www.themoviedb.org/tv/3937)
-- [Q1887302](https://www.wikidata.org/wiki/Q1887302): [movie/290870](https://www.themoviedb.org/movie/290870), [tv/105264](https://www.themoviedb.org/tv/105264)
 - [Q1958080](https://www.wikidata.org/wiki/Q1958080): [movie/988842](https://www.themoviedb.org/movie/988842), [tv/71374](https://www.themoviedb.org/tv/71374)
 - [Q2020515](https://www.wikidata.org/wiki/Q2020515): [movie/59557](https://www.themoviedb.org/movie/59557), [tv/207158](https://www.themoviedb.org/tv/207158)
 - [Q2026642](https://www.wikidata.org/wiki/Q2026642): [movie/295513](https://www.themoviedb.org/movie/295513), [tv/90578](https://www.themoviedb.org/tv/90578)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T10:48:48Z",
+  "generatedAt": "2026-12-31T10:59:32Z",
   "source": {
     "name": "Wikidata",
     "endpoint": "https://query.wikidata.org/sparql",
@@ -8,10 +8,10 @@
   },
   "counts": {
     "titles": 70921,
-    "withTmdb": 67689,
-    "withTmdbMovie": 61743,
+    "withTmdb": 67690,
+    "withTmdbMovie": 61744,
     "withTmdbTv": 5946,
-    "withImdbOnly": 2742,
+    "withImdbOnly": 2741,
     "withoutTmdbOrImdb": 490
   },
   "issues": {
@@ -2369,14 +2369,6 @@
         "values": [
           "movie/55144",
           "tv/49164"
-        ]
-      },
-      {
-        "wikidata": "Q4529126",
-        "field": "tmdb",
-        "values": [
-          "movie/1708106",
-          "tv/333388"
         ]
       },
       {

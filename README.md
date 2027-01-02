@@ -9,7 +9,7 @@ history out of Filmweb match titles by ID instead of guessing by title and year.
 Wikidata is the only source. No request is ever sent to Filmweb.
 
 <!-- last-update:start -->
-Last updated on 2027-01-01 at 11:09 UTC, 70,921 titles ([history](https://github.com/MaxRzepkowski/filmweb-ids/commits/main/v1/filmweb.json)).
+Last updated on 2027-01-02 at 10:27 UTC, 104,566 titles ([history](https://github.com/MaxRzepkowski/filmweb-ids/commits/main/v1/filmweb.json)).
 <!-- last-update:end -->
 
 ## Using the map
